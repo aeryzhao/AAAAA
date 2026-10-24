@@ -4,3 +4,22 @@ node_modules/
 .download-progress.json
 .codex
 .claude
+.workbuddy/
+# 图片替换中间产物（脚本保留，候选图/目检表/结果 JSON 不入库）
+tools/candidates*/
+tools/orphans/
+tools/sheets*/
+tools/review*/
+tools/verify17/
+tools/originals/
+tools/*.json
+tools/*.log
+tools/*.txt
+tools/review*.jpg
+tools/预览-*
+tools/水印*
+tools/边框抽查.jpg
+tools/最终确认.jpg
+tools/同里候选.jpg
+tools/海陵岛候选.jpg
+!tools/images-mapping.backup.json
