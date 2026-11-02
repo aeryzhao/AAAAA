@@ -53,12 +53,40 @@ button,a,select{cursor:pointer}
 .view-btn.active{background:var(--primary);border-color:var(--primary);color:#fff}
 .map-panel{display:none;margin-top:18px;background:rgba(255,253,248,.94);border:1px solid rgba(222,216,202,.86);border-radius:8px;box-shadow:var(--shadow);overflow:hidden}
 .map-panel.active{display:block}
-.map-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--border);background:rgba(240,238,229,.62)}
-.map-summary{font-size:.9em;color:var(--text-light)}
+.map-panel.fullscreen{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--surface)}
+.map-panel.fullscreen .map-stage{height:auto;flex:1;min-height:0}
+body.map-lock{overflow:hidden}
+.map-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:13px 15px;border-bottom:1px solid var(--border);background:rgba(240,238,229,.62)}
+.map-toolbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
+.map-summary{flex:1 1 240px;min-width:0;font-size:.9em;color:var(--text-light)}
 .map-summary strong{color:var(--primary-dark)}
-.map-controls{display:flex;gap:7px}
-.map-control{width:36px;height:34px;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--primary-dark);font-size:1.05em;font-weight:900;line-height:1;transition:background .18s,border-color .18s,transform .18s}
-.map-control:hover{background:#e5f5ef;border-color:#a8d5ca;transform:translateY(-1px)}
+.map-center-picker{display:flex;align-items:center;gap:6px}
+.map-center-picker>label{font-size:.76em;color:var(--muted);font-weight:800;white-space:nowrap}
+.map-center-picker select{height:32px;padding:0 8px;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--text);font-size:.84em;font-weight:700;max-width:158px;outline:none}
+.map-center-picker select:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)}
+.ring-toggles{display:none;gap:5px;flex-wrap:wrap}
+.ring-toggles.on{display:flex}
+.ring-toggle{height:28px;padding:0 9px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text-light);font-size:.74em;font-weight:800;transition:background .15s,border-color .15s,color .15s}
+.ring-toggle:hover{border-color:#b8ab96}
+.ring-toggle.on{background:#fff1e6;border-color:#e8a87c;color:#9a3412}
+.map-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.map-control{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:36px;height:34px;border:1px solid var(--border);border-radius:7px;background:#fff;color:var(--primary-dark);line-height:1;transition:background .18s,border-color .18s,transform .18s,color .18s}
+.map-control:hover{background:#e5f5ef;border-color:#a8d5ca;transform:translateY(-1px);z-index:5}
+.map-control:active{transform:translateY(0)}
+.map-control svg{pointer-events:none;display:block;flex:none}
+.map-control .ic-collapse{display:none}
+.map-panel.fullscreen .map-control .ic-expand{display:none}
+.map-panel.fullscreen .map-control .ic-collapse{display:block}
+.map-control.is-on{background:var(--primary);border-color:var(--primary);color:#fff}
+/* 悬停提示气泡 */
+.map-control[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 9px);left:50%;transform:translate(-50%,-3px);padding:5px 9px;border-radius:6px;background:#17211f;color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap;box-shadow:0 8px 20px rgba(23,33,31,.24);opacity:0;visibility:hidden;pointer-events:none;z-index:40;transition:opacity .16s ease,transform .16s ease,visibility 0s .16s}
+.map-control[data-tip]::before{content:"";position:absolute;top:calc(100% + 5px);left:50%;width:7px;height:7px;border-radius:1px;background:#17211f;transform:translate(-50%,-50%) rotate(45deg);opacity:0;visibility:hidden;pointer-events:none;z-index:40;transition:opacity .16s ease,visibility 0s .16s}
+.map-control[data-tip]:hover::after,.map-control[data-tip]:focus-visible::after{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:.32s,0s,0s}
+.map-control[data-tip]:hover::before,.map-control[data-tip]:focus-visible::before{opacity:1;visibility:visible;transition-delay:.32s,0s}
+.map-controls>.map-control:last-child[data-tip]::after{left:auto;right:0;transform:translateY(-3px)}
+.map-controls>.map-control:last-child[data-tip]:hover::after,.map-controls>.map-control:last-child[data-tip]:focus-visible::after{transform:translateY(0)}
+.map-controls>.map-control:last-child[data-tip]::before{left:auto;right:15px}
+@media(hover:none),(max-width:640px){.map-control[data-tip]::after,.map-control[data-tip]::before{display:none}}
 .map-stage{position:relative;height:640px;overflow:hidden;background:linear-gradient(180deg,#eef8f5 0,#f8f3e8 100%)}
 .china-map{width:100%;height:100%;display:block;touch-action:none;user-select:none;cursor:grab}
 .china-map.dragging{cursor:grabbing}
@@ -75,6 +103,14 @@ button,a,select{cursor:pointer}
 .map-point:hover,.map-point:focus,.map-point.hovered{fill:#0f766e;outline:none}
 .map-point.fallback{fill:#7d8f89}
 .map-point.selected{fill:#0f766e}
+.map-point.dimmed,.map-spot-label.dimmed{opacity:.13}
+.map-point.inradius{stroke-width:2.3}
+.map-ring{fill:none;stroke:#b45309;stroke-width:1.5;stroke-dasharray:7 5;vector-effect:non-scaling-stroke;pointer-events:none;opacity:.9}
+.map-ring-tag-bg{fill:rgba(255,253,248,.94);stroke:#dcae83;stroke-width:1;vector-effect:non-scaling-stroke}
+.map-ring-label{font-size:11px;font-weight:800;fill:#b45309;paint-order:stroke;stroke:#fffdf8;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.map-center-dot{fill:#0f766e;stroke:#fffdf8;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+.map-center-halo{stroke:#0f766e;stroke-opacity:.5;vector-effect:non-scaling-stroke;pointer-events:none}
+.map-center-label{font-size:12px;font-weight:800;fill:#134e4a;paint-order:stroke;stroke:#fffdf8;stroke-width:4.5px;stroke-linejoin:round;pointer-events:none}
 .map-tooltip{position:absolute;left:0;top:0;max-width:260px;padding:10px 12px;border-radius:7px;border:1px solid rgba(222,216,202,.92);background:rgba(255,253,248,.97);box-shadow:0 12px 28px rgba(32,39,37,.16);font-size:.86em;line-height:1.55;pointer-events:none;opacity:0;transform:translate(-50%,-110%);transition:opacity .12s}
 .map-tooltip.active{opacity:1}
 .map-tooltip strong{display:block;color:var(--primary-dark);font-size:1.02em;margin-bottom:2px}
@@ -154,7 +190,11 @@ button,a,select{cursor:pointer}
   .container{margin-top:-50px;padding:0 16px 24px}
   .filters{grid-template-columns:1fr;padding:14px}
   .view-switch{display:grid;grid-template-columns:1fr 1fr}
-  .map-toolbar{align-items:flex-start;flex-direction:column}
+  .map-toolbar{align-items:flex-start;flex-direction:column;gap:10px}
+  .map-toolbar-right{width:100%;margin-left:0}
+  .map-summary{flex:1 1 auto}
+  .map-panel.fullscreen .map-summary{display:none}
+  .map-panel.fullscreen .map-center-picker>label{display:none}
   .map-stage{height:520px}
   .grid{grid-template-columns:1fr;gap:16px;margin-top:18px}
   .card-img{height:205px}
@@ -216,10 +256,29 @@ button,a,select{cursor:pointer}
   <section class="map-panel" id="mapPanel" aria-label="景区分布地图">
     <div class="map-toolbar">
       <div class="map-summary" id="mapSummary">地图加载中</div>
-      <div class="map-controls" aria-label="地图缩放">
-        <button class="map-control" type="button" onclick="zoomMap(.82)" aria-label="放大">+</button>
-        <button class="map-control" type="button" onclick="zoomMap(1.22)" aria-label="缩小">−</button>
-        <button class="map-control" type="button" onclick="fitMapToFiltered()" aria-label="重置地图">⌂</button>
+      <div class="map-toolbar-right">
+        <div class="map-center-picker">
+          <label for="centerSelect">距离中心</label>
+          <select id="centerSelect" aria-label="选择距离同心圆的中心城市">
+            <option value="">未选择</option>
+          </select>
+        </div>
+        <div class="ring-toggles" id="ringToggles" role="group" aria-label="同心圆半径"></div>
+        <div class="map-controls" role="group" aria-label="地图视图控制">
+          <button class="map-control" type="button" onclick="zoomMap(.82)" data-tip="放大一级" aria-label="放大地图">
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <button class="map-control" type="button" onclick="zoomMap(1.22)" data-tip="缩小一级" aria-label="缩小地图">
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.2 8h9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <button class="map-control" type="button" onclick="resetMapView()" data-tip="恢复默认视野" aria-label="恢复默认视野">
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          </button>
+          <button class="map-control" type="button" id="mapFullBtn" onclick="toggleMapFullscreen()" data-tip="全屏显示地图" aria-label="全屏显示地图" aria-pressed="false">
+            <svg class="ic-expand" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 6V2h4M14 10v4h-4M10 2h4v4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <svg class="ic-collapse" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M6 2v4H2M10 14v-4h4M14 6h-4V2M2 10h4v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+        </div>
       </div>
     </div>
     <div class="map-stage" id="mapStage">
@@ -331,10 +390,56 @@ let currentView='list';
 
 const MAP_BASE_VIEW={x:0,y:0,w:1000,h:640};
 const MAP_MIN_VIEW={w:45,h:32};
+const MAP_EXTENT=720;
+const MAP_LIMIT={minX:-MAP_EXTENT,minY:-MAP_EXTENT,maxX:1000+MAP_EXTENT,maxY:640+MAP_EXTENT};
 let mapView={...MAP_BASE_VIEW};
 let mapDragging=false;
 let mapDragStart=null;
+let mapFullscreen=false;
+let mapViewBeforeFull=null;
 const MAP_NS='http://www.w3.org/2000/svg';
+
+const CAPITALS=[
+  {province:'北京',city:'北京',lng:116.4074,lat:39.9042},
+  {province:'天津',city:'天津',lng:117.2008,lat:39.0842},
+  {province:'河北',city:'石家庄',lng:114.5149,lat:38.0428},
+  {province:'山西',city:'太原',lng:112.5489,lat:37.8706},
+  {province:'内蒙古',city:'呼和浩特',lng:111.7519,lat:40.8414},
+  {province:'辽宁',city:'沈阳',lng:123.4315,lat:41.8057},
+  {province:'吉林',city:'长春',lng:125.3235,lat:43.8171},
+  {province:'黑龙江',city:'哈尔滨',lng:126.5349,lat:45.8038},
+  {province:'上海',city:'上海',lng:121.4737,lat:31.2304},
+  {province:'江苏',city:'南京',lng:118.7969,lat:32.0603},
+  {province:'浙江',city:'杭州',lng:120.1551,lat:30.2741},
+  {province:'安徽',city:'合肥',lng:117.2272,lat:31.8206},
+  {province:'福建',city:'福州',lng:119.2965,lat:26.0745},
+  {province:'江西',city:'南昌',lng:115.8582,lat:28.6820},
+  {province:'山东',city:'济南',lng:117.1201,lat:36.6513},
+  {province:'河南',city:'郑州',lng:113.6254,lat:34.7466},
+  {province:'湖北',city:'武汉',lng:114.3054,lat:30.5931},
+  {province:'湖南',city:'长沙',lng:112.9388,lat:28.2282},
+  {province:'广东',city:'广州',lng:113.2644,lat:23.1291},
+  {province:'广西',city:'南宁',lng:108.3669,lat:22.8170},
+  {province:'海南',city:'海口',lng:110.1988,lat:20.0442},
+  {province:'重庆',city:'重庆',lng:106.5049,lat:29.5332},
+  {province:'四川',city:'成都',lng:104.0665,lat:30.5728},
+  {province:'贵州',city:'贵阳',lng:106.6302,lat:26.6477},
+  {province:'云南',city:'昆明',lng:102.8329,lat:24.8801},
+  {province:'西藏',city:'拉萨',lng:91.1409,lat:29.6456},
+  {province:'陕西',city:'西安',lng:108.9398,lat:34.3416},
+  {province:'甘肃',city:'兰州',lng:103.8343,lat:36.0611},
+  {province:'青海',city:'西宁',lng:101.7782,lat:36.6171},
+  {province:'宁夏',city:'银川',lng:106.2309,lat:38.4872},
+  {province:'新疆',city:'乌鲁木齐',lng:87.6168,lat:43.8256},
+  {province:'香港',city:'香港',lng:114.1694,lat:22.3193},
+  {province:'澳门',city:'澳门',lng:113.5439,lat:22.1987},
+  {province:'台湾',city:'台北',lng:121.5654,lat:25.0330}
+];
+const RING_RADII=[500,1000,1500,2000,3000];
+const ringState={province:'',radius:new Set([500,1000])};
+let mapFullBtn=null;
+let centerSelect=null;
+let ringToggles=null;
 
 function projectCoord(lng,lat){
   const x=(lng-73.2)/(135.2-73.2)*1000;
@@ -369,15 +474,15 @@ function setView(view){
   mapViewBtn.setAttribute('aria-selected',String(isMap));
   mapPanel.classList.toggle('active',isMap);
   render();
-  if(isMap)requestAnimationFrame(fitMapToFiltered);
+  if(isMap)requestAnimationFrame(()=>{if(!focusRingView())fitMapToFiltered()});
 }
-
 function setMapViewBox(next){
-  const maxW=1000,maxH=640;
+  const maxW=MAP_LIMIT.maxX-MAP_LIMIT.minX;
+  const maxH=MAP_LIMIT.maxY-MAP_LIMIT.minY;
   const w=Math.max(MAP_MIN_VIEW.w,Math.min(maxW,next.w));
   const h=Math.max(MAP_MIN_VIEW.h,Math.min(maxH,next.h));
-  const x=Math.max(0,Math.min(maxW-w,next.x));
-  const y=Math.max(0,Math.min(maxH-h,next.y));
+  const x=Math.max(MAP_LIMIT.minX,Math.min(MAP_LIMIT.maxX-w,next.x));
+  const y=Math.max(MAP_LIMIT.minY,Math.min(MAP_LIMIT.maxY-h,next.y));
   mapView={x,y,w,h};
   chinaMap.setAttribute('viewBox',`${x} ${y} ${w} ${h}`);
   updateMapPointSizes();
@@ -385,13 +490,111 @@ function setMapViewBox(next){
 
 function zoomMap(factor,center){
   center=center||{x:mapView.x+mapView.w/2,y:mapView.y+mapView.h/2};
-  const nw=Math.max(MAP_MIN_VIEW.w,Math.min(1000,mapView.w*factor));
-  const nh=Math.max(MAP_MIN_VIEW.h,Math.min(640,mapView.h*factor));
+  const maxW=MAP_LIMIT.maxX-MAP_LIMIT.minX;
+  const maxH=MAP_LIMIT.maxY-MAP_LIMIT.minY;
+  const f=Math.min(
+    Math.max(factor,MAP_MIN_VIEW.w/mapView.w,MAP_MIN_VIEW.h/mapView.h),
+    maxW/mapView.w,maxH/mapView.h
+  );
+  if(!(f>0))return;
   setMapViewBox({
-    x:center.x-(center.x-mapView.x)*(nw/mapView.w),
-    y:center.y-(center.y-mapView.y)*(nh/mapView.h),
-    w:nw,h:nh
+    x:center.x-(center.x-mapView.x)*f,
+    y:center.y-(center.y-mapView.y)*f,
+    w:mapView.w*f,h:mapView.h*f
   });
+}
+
+function matchViewBoxToStage(){
+  const rect=mapStage.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  const ratio=rect.width/rect.height;
+  const cx=mapView.x+mapView.w/2,cy=mapView.y+mapView.h/2;
+  let w=mapView.w,h=mapView.h;
+  if(w/h>ratio)w=h*ratio;else h=w/ratio;
+  setMapViewBox({x:cx-w/2,y:cy-h/2,w,h});
+}
+
+const EARTH_RADIUS_KM=6371.0088;
+const DEG=Math.PI/180;
+
+function destinationPoint(lng,lat,distKm,bearingDeg){
+  const d=distKm/EARTH_RADIUS_KM,b=bearingDeg*DEG;
+  const la=lat*DEG,lo=lng*DEG;
+  const la2=Math.asin(Math.sin(la)*Math.cos(d)+Math.cos(la)*Math.sin(d)*Math.cos(b));
+  const lo2=lo+Math.atan2(Math.sin(b)*Math.sin(d)*Math.cos(la),Math.cos(d)-Math.sin(la)*Math.sin(la2));
+  return {lng:((lo2/DEG+540)%360)-180,lat:la2/DEG};
+}
+
+function distanceKm(lng1,lat1,lng2,lat2){
+  const dLat=(lat2-lat1)*DEG,dLng=(lng2-lng1)*DEG;
+  const a=Math.sin(dLat/2)**2+Math.cos(lat1*DEG)*Math.cos(lat2*DEG)*Math.sin(dLng/2)**2;
+  return 2*EARTH_RADIUS_KM*Math.asin(Math.min(1,Math.sqrt(a)));
+}
+
+function ringPoints(lng,lat,radiusKm,steps){
+  const pts=[];
+  for(let i=0;i<steps;i++){
+    const p=destinationPoint(lng,lat,radiusKm,i*360/steps);
+    pts.push(projectCoord(p.lng,p.lat));
+  }
+  return pts;
+}
+
+function getActiveCapital(){
+  return ringState.province?(CAPITALS.find(c=>c.province===ringState.province)||null):null;
+}
+
+function activeRadii(){
+  return RING_RADII.filter(r=>ringState.radius.has(r));
+}
+
+function ringBoundingBox(cap,radii,pad){
+  let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+  radii.forEach(r=>{
+    ringPoints(cap.lng,cap.lat,r,120).forEach(p=>{
+      if(p.x<minX)minX=p.x;
+      if(p.x>maxX)maxX=p.x;
+      if(p.y<minY)minY=p.y;
+      if(p.y>maxY)maxY=p.y;
+    });
+  });
+  const p=pad||0;
+  return {minX:minX-p,minY:minY-p,maxX:maxX+p,maxY:maxY+p};
+}
+
+function fitToRings(force){
+  const cap=getActiveCapital();
+  if(!cap)return false;
+  const radii=activeRadii();
+  if(!radii.length)return false;
+  const box=ringBoundingBox(cap,radii,56);
+  if(!force){
+    const inside=box.minX>=mapView.x&&box.maxX<=mapView.x+mapView.w&&box.minY>=mapView.y&&box.maxY<=mapView.y+mapView.h;
+    if(inside)return true;
+  }
+  const rect=mapStage.getBoundingClientRect();
+  const ratio=(rect.width&&rect.height)?rect.width/rect.height:1000/640;
+  let w=box.maxX-box.minX,h=box.maxY-box.minY;
+  if(w/h>ratio)h=w/ratio;else w=h*ratio;
+  const cx=(box.minX+box.maxX)/2,cy=(box.minY+box.maxY)/2;
+  setMapViewBox({x:cx-w/2,y:cy-h/2,w,h});
+  return true;
+}
+
+function fitToRingsIfNeeded(){
+  return fitToRings(false);
+}
+
+function focusRingView(){
+  if(window.innerWidth<=768)return fitToRings(true);
+  return fitToRings(false);
+}
+
+function resetMapView(){
+  setMapViewBox(MAP_BASE_VIEW);
+  matchViewBoxToStage();
+  if(fitToRingsIfNeeded())return;
+  fitMapToFiltered();
 }
 
 function updateMapPointSizes(){
@@ -402,6 +605,7 @@ function updateMapPointSizes(){
     point.setAttribute('r',Math.max(.35,base*pointScale).toFixed(2));
   });
   updateMapLabelSizes();
+  updateRingStyles();
 }
 
 function updateMapLabelSizes(){
@@ -522,6 +726,71 @@ function renderFallbackMapOutline(){
   });
 }
 
+function renderDistanceRings(){
+  const cap=getActiveCapital();
+  if(!cap)return null;
+  const radii=activeRadii();
+  if(!radii.length)return null;
+  const group=svgEl('g',{'class':'map-ring-group'});
+  const topGroup=svgEl('g',{'class':'map-ring-overlay'});
+  const cp=projectCoord(cap.lng,cap.lat);
+  radii.forEach(r=>{
+    const pts=ringPoints(cap.lng,cap.lat,r,240);
+    group.appendChild(svgEl('polygon',{
+      'class':'map-ring',
+      points:pts.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')
+    }));
+    const north=destinationPoint(cap.lng,cap.lat,r,0);
+    const np=projectCoord(north.lng,north.lat);
+    const tag=svgEl('g',{'class':'map-ring-tag'});
+    tag.appendChild(svgEl('rect',{'class':'map-ring-tag-bg',rx:3,x:(np.x-25).toFixed(1),y:(np.y-13).toFixed(1),width:50,height:17}));
+    const label=svgEl('text',{'class':'map-ring-label',x:np.x.toFixed(1),y:(np.y-3).toFixed(1),'text-anchor':'middle'});
+    label.textContent=r+' km';
+    tag.appendChild(label);
+    topGroup.appendChild(tag);
+  });
+  topGroup.appendChild(svgEl('circle',{'class':'map-center-halo',cx:cp.x,cy:cp.y,r:9,fill:'none','stroke-width':1.6}));
+  topGroup.appendChild(svgEl('circle',{'class':'map-center-dot',cx:cp.x,cy:cp.y,r:3.4}));
+  const nameLabel=svgEl('text',{'class':'map-center-label',x:cp.x.toFixed(1),y:(cp.y-13).toFixed(1),'text-anchor':'middle'});
+  nameLabel.textContent=cap.city;
+  topGroup.appendChild(nameLabel);
+  topGroup.insertBefore(group,topGroup.firstChild);
+  return topGroup;
+}
+
+function updateRingStyles(){
+  if(!chinaMap)return;
+  const rect=mapStage.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  const pxScale=Math.min(rect.width/mapView.w,rect.height/mapView.h);
+  if(!(pxScale>0))return;
+  chinaMap.querySelectorAll('.map-ring-label').forEach(t=>{
+    t.style.fontSize=(11/pxScale).toFixed(2)+'px';
+    t.style.strokeWidth=(3/pxScale).toFixed(2)+'px';
+  });
+  chinaMap.querySelectorAll('.map-center-label').forEach(t=>{
+    t.style.fontSize=(12/pxScale).toFixed(2)+'px';
+    t.style.strokeWidth=(4.5/pxScale).toFixed(2)+'px';
+  });
+  chinaMap.querySelectorAll('.map-ring-tag').forEach(tag=>{
+    const t=tag.querySelector('.map-ring-label');
+    const bg=tag.querySelector('.map-ring-tag-bg');
+    if(!t||!bg)return;
+    let b;
+    try{b=t.getBBox()}catch(err){return}
+    if(!b||!b.width)return;
+    const px=3.4/pxScale,py=1.8/pxScale;
+    bg.setAttribute('x',(b.x-px).toFixed(2));
+    bg.setAttribute('y',(b.y-py).toFixed(2));
+    bg.setAttribute('width',(b.width+px*2).toFixed(2));
+    bg.setAttribute('height',(b.height+py*2).toFixed(2));
+  });
+  const dot=chinaMap.querySelector('.map-center-dot');
+  if(dot)dot.setAttribute('r',(3.8/pxScale).toFixed(2));
+  const halo=chinaMap.querySelector('.map-center-halo');
+  if(halo)halo.setAttribute('r',(9/pxScale).toFixed(2));
+}
+
 function renderMap(){
   const filtered=getFiltered();
   const visible=filtered.map(s=>({spot:s,idx:spots.indexOf(s),point:getMapPoint(s)})).filter(v=>v.point);
@@ -535,15 +804,32 @@ function renderMap(){
   chinaMap.appendChild(grid);
 
   if(!renderProvinceBoundaries())renderFallbackMapOutline();
+  const ringOverlay=renderDistanceRings();
+
+  const cap=getActiveCapital();
+  const radii=activeRadii();
+  const maxRingR=radii.length?Math.max(...radii):0;
+  const ringCounts={};
+  if(cap)radii.forEach(r=>{ringCounts[r]=0});
 
   const pointGroup=svgEl('g');
   const labelGroup=svgEl('g');
   const labelOffsets=[[7,-7],[7,8],[-7,-7],[-7,8],[0,-12],[0,12]];
   const pointScale=Math.max(mapView.w/1000,mapView.h/640);
   visible.forEach(({spot,idx,point})=>{
+    let inRing=null;
+    if(cap&&maxRingR>0){
+      const coord=getCanonicalCoord(spot);
+      if(coord){
+        const d=distanceKm(cap.lng,cap.lat,coord.lng,coord.lat);
+        inRing=d<=maxRingR;
+        if(inRing)radii.forEach(r=>{if(d<=r)ringCounts[r]++});
+      }
+    }
+    const ringClass=inRing===true?' inradius':inRing===false?' dimmed':'';
     const radius=(point.estimated?4.9:4.4)*pointScale;
     const circle=svgEl('circle',{
-      'class':'map-point '+(point.estimated?'fallback':''),
+      'class':'map-point '+(point.estimated?'fallback':'')+ringClass,
       cx:point.x.toFixed(2),
       cy:point.y.toFixed(2),
       r:Math.max(.35,radius).toFixed(2),
@@ -562,7 +848,7 @@ function renderMap(){
 
     const [dx,dy]=labelOffsets[idx%labelOffsets.length];
     const label=svgEl('text',{
-      'class':'map-spot-label',
+      'class':'map-spot-label'+ringClass,
       x:(point.x+dx).toFixed(2),
       y:(point.y+dy).toFixed(2),
       'text-anchor':dx<0?'end':dx>0?'start':'middle'
@@ -586,10 +872,16 @@ function renderMap(){
   });
   chinaMap.appendChild(pointGroup);
   chinaMap.appendChild(labelGroup);
+  if(ringOverlay)chinaMap.appendChild(ringOverlay);
   updateMapPointSizes();
 
   const fallbackCount=visible.filter(v=>v.point.estimated).length;
-  mapSummary.innerHTML=`显示 <strong>${visible.length}</strong> 个景区点位`+(fallbackCount?`，其中 <strong>${fallbackCount}</strong> 个为城市/省份估算位置`:'');
+  let summaryHtml=`显示 <strong>${visible.length}</strong> 个景区点位`+(fallbackCount?`，其中 <strong>${fallbackCount}</strong> 个为城市/省份估算位置`:'');
+  if(cap&&maxRingR>0){
+    const parts=radii.map(r=>`${r}km <strong>${ringCounts[r]}</strong>`).join(' · ');
+    summaryHtml+=` · 以<strong>${cap.city}</strong>为中心：${parts} 个`;
+  }
+  mapSummary.innerHTML=summaryHtml;
   mapEmpty.classList.toggle('active',visible.length===0);
 }
 
@@ -771,6 +1063,82 @@ filterProvince.addEventListener('change',onFiltersChanged);
 filterCategory.addEventListener('change',onFiltersChanged);
 filterYear.addEventListener('change',onFiltersChanged);
 searchInput.addEventListener('input',debounce(onFiltersChanged,300));
+
+function toggleMapFullscreen(force){
+  const next=typeof force==='boolean'?force:!mapFullscreen;
+  if(next===mapFullscreen)return;
+  mapFullscreen=next;
+  mapPanel.classList.toggle('fullscreen',next);
+  document.body.classList.toggle('map-lock',next);
+  if(mapFullBtn){
+    mapFullBtn.classList.toggle('is-on',next);
+    mapFullBtn.setAttribute('aria-pressed',String(next));
+    mapFullBtn.setAttribute('aria-label',next?'退出全屏':'全屏显示地图');
+    mapFullBtn.setAttribute('data-tip',next?'退出全屏（Esc）':'全屏显示地图');
+  }
+  if(next){
+    mapViewBeforeFull={...mapView};
+    matchViewBoxToStage();
+    fitToRingsIfNeeded();
+  }else if(mapViewBeforeFull){
+    setMapViewBox(mapViewBeforeFull);
+    mapViewBeforeFull=null;
+  }else{
+    matchViewBoxToStage();
+  }
+}
+
+function buildMapCenterUI(){
+  centerSelect=document.getElementById('centerSelect');
+  ringToggles=document.getElementById('ringToggles');
+  mapFullBtn=document.getElementById('mapFullBtn');
+  if(!centerSelect||!ringToggles)return;
+  CAPITALS.forEach(c=>{
+    const o=document.createElement('option');
+    o.value=c.province;
+    o.textContent=c.city===c.province?c.city:c.city+'（'+c.province+'）';
+    centerSelect.appendChild(o);
+  });
+  RING_RADII.forEach(r=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='ring-toggle';
+    b.dataset.r=String(r);
+    const on=ringState.radius.has(r);
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',String(on));
+    b.textContent=r+'km';
+    ringToggles.appendChild(b);
+  });
+  centerSelect.addEventListener('change',()=>{
+    ringState.province=centerSelect.value;
+    ringToggles.classList.toggle('on',!!ringState.province);
+    if(ringState.province&&!activeRadii().length){
+      ringState.radius=new Set([500,1000]);
+      ringToggles.querySelectorAll('.ring-toggle').forEach(b=>{
+        const on=ringState.radius.has(Number(b.dataset.r));
+        b.classList.toggle('on',on);
+        b.setAttribute('aria-pressed',String(on));
+      });
+    }
+    if(currentView==='map'){renderMap();focusRingView()}
+  });
+  ringToggles.addEventListener('click',e=>{
+    const btn=e.target.closest('.ring-toggle');
+    if(!btn)return;
+    const r=Number(btn.dataset.r);
+    if(ringState.radius.has(r))ringState.radius.delete(r);else ringState.radius.add(r);
+    const on=ringState.radius.has(r);
+    btn.classList.toggle('on',on);
+    btn.setAttribute('aria-pressed',String(on));
+    if(currentView==='map'){renderMap();fitToRingsIfNeeded()}
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&mapFullscreen)toggleMapFullscreen(false);
+  });
+  window.addEventListener('resize',debounce(()=>{if(mapFullscreen)matchViewBoxToStage()},200));
+}
+buildMapCenterUI();
 
 setMapViewBox(MAP_BASE_VIEW);
 chinaMap.addEventListener('wheel',e=>{
