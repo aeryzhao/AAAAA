@@ -2476,5 +2476,124 @@
     "source": "高德坐标拾取器游客版（2位小数）",
     "precision": "2 decimals",
     "query": "香港迪士尼乐园 香港"
+  },
+  "石家庄正定古城旅游区": {
+    "lat": 38.13,
+    "lng": 114.56,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "正定古城 石家庄"
+  },
+  "天津泰达航母主题公园": {
+    "lat": 39.16,
+    "lng": 117.81,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "泰达航母主题公园 天津"
+  },
+  "运城关公故里文化旅游景区": {
+    "lat": 34.91,
+    "lng": 110.84,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "解州关帝庙 运城"
+  },
+  "上海朱家角古镇旅游区": {
+    "lat": 31.11,
+    "lng": 121.05,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "朱家角古镇 上海"
+  },
+  "南京玄武湖景区": {
+    "lat": 32.07,
+    "lng": 118.8,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "玄武湖 南京"
+  },
+  "衢州古城文化旅游区": {
+    "lat": 28.96,
+    "lng": 118.87,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "衢州古城 衢州"
+  },
+  "烟台长岛南北长山旅游景区": {
+    "lat": 37.91,
+    "lng": 120.7,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "长岛南北长山 烟台"
+  },
+  "景德镇陶阳里历史文化旅游区": {
+    "lat": 29.29,
+    "lng": 117.21,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "陶阳里 景德镇"
+  },
+  "永州九嶷山景区": {
+    "lat": 25.36,
+    "lng": 111.98,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "九嶷山舜帝陵 永州"
+  },
+  "广州塔旅游区": {
+    "lat": 23.11,
+    "lng": 113.32,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "广州塔 广州"
+  },
+  "巫山巫峡·神女景区": {
+    "lat": 31.05,
+    "lng": 109.97,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "巫峡神女景区 巫山"
+  },
+  "成都大熊猫繁育研究基地": {
+    "lat": 30.74,
+    "lng": 104.14,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "成都大熊猫繁育研究基地 成都"
+  },
+  "拉萨西藏博物馆": {
+    "lat": 29.65,
+    "lng": 91.1,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "西藏博物馆 拉萨"
+  },
+  "海西茶卡盐湖景区": {
+    "lat": 36.7,
+    "lng": 99.11,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "茶卡盐湖 海西"
+  },
+  "敦煌阳关玉门关旅游区": {
+    "lat": 39.93,
+    "lng": 94.06,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "阳关 敦煌"
+  },
+  "银川西夏陵景区": {
+    "lat": 38.44,
+    "lng": 105.99,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "西夏陵 银川"
+  },
+  "巴音郭楞罗布人村寨景区": {
+    "lat": 41.09,
+    "lng": 86.11,
+    "source": "公开地图资料（2位小数）",
+    "precision": "2 decimals",
+    "query": "罗布人村寨 尉犁"
   }
 }
