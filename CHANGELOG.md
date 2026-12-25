@@ -1,5 +1,19 @@
 # 更新日志
 
+## 2026-12-25｜列表封面多尺寸 WebP
+
+### 优化
+
+- 为 images-mapping.json 中 1113 张原图各生成 480 / 960 宽 WebP（`images/thumbs/<宽>/<原名>.webp`，共 2226 个，约 152 MB）。
+- 列表卡片图片改为 `<picture>`：`<source type="image/webp" srcset="… 480w, … 960w" sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1024px) 45vw, 340px">`，并加 `loading="lazy" decoding="async"`。浏览器按视口与实际像素密度选档：1x 桌面 / 手机取 480w，2x 桌面与 3x 手机取 960w。
+- 保留原图 `<img src>` 回退；详情弹窗画廊仍用 1600px 原图，不受缩略图影响。
+- 首屏前 20 张封面图：原图合计约 6.7 MB → 480w 约 0.59 MB（-91%）/ 960w 约 2.33 MB（-65%）；371 张封面合计 135.7 MB → 10.4 / 39.8 MB。
+- 新增可重复的 `tools/make-thumbs.py`，支持 `--force` 全量重建、`--check` 完整性校验（Pillow）；README 同步补充。
+
+### 验证
+
+- Pillow 校验 1113 × 2 个 WebP 宽度全部正确；Playwright 验证 1x 桌面 / 1x 手机选 480w，2x 桌面 / 3x 手机选 960w；滚动加载全部 371 张卡片 0 破图，详情弹窗仍使用原图。
+
 ## 2026-12-25｜网页端新增 GitHub 开源仓库入口
 
 - 首屏 eyebrow 行右侧新增 GitHub 章鱼猫纯图标链接（36px 圆形玻璃按钮，悬停提示「GitHub 开源仓库」）；新窗口打开 https://github.com/aeryzhao/AAAAA ；窄屏自动换行，保留 aria-label 与键盘聚焦样式。

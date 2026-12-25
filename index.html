@@ -164,6 +164,7 @@ body.map-lock{overflow:hidden}
 .card-img{height:240px;background-size:cover;background-position:center;position:relative;overflow:hidden}
 .card-img::after{content:"";position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(transparent,rgba(0,0,0,.58))}
 .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card-img picture{display:block;width:100%;height:100%}
 .card:hover .card-img img{transform:scale(1.04)}
 .card-badge{position:absolute;top:12px;right:12px;background:rgba(255,253,248,.92);color:var(--primary-dark);padding:5px 10px;border-radius:999px;font-size:.74em;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.12)}
 .card-body{padding:20px 20px 16px;flex:1}
@@ -1270,11 +1271,21 @@ function getAmapUrl(spot){
   return `https://uri.amap.com/search?keyword=${encodeURIComponent(spot.name+' '+spot.city)}`;
 }
 
+function thumbPath(src,width){
+  const m=/^images\/(.+)\.(?:jpe?g)$/i.exec(src||'');
+  if(!m)return '';
+  return 'images/thumbs/'+width+'/'+m[1]+'.webp';
+}
+function cardImgHtml(spot){
+  if(!spot.img)return '';
+  const t480=thumbPath(spot.img,480),t960=thumbPath(spot.img,960);
+  if(!t480||!t960)return `<img src="${spot.img}" alt="${spot.name}" loading="lazy" decoding="async" onerror="this.style.display='none'">`;
+  return `<picture><source type="image/webp" srcset="${t480} 480w, ${t960} 960w" sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1024px) 45vw, 340px"><img src="${spot.img}" alt="${spot.name}" loading="lazy" decoding="async" onerror="this.style.display='none'"></picture>`;
+}
+
 function renderCard(spot,i){
   const idx=spots.indexOf(spot);
-  const imgHtml=spot.img
-    ? `<img src="${spot.img}" alt="${spot.name}" loading="lazy" onerror="this.style.display='none'">`
-    : '';
+  const imgHtml=cardImgHtml(spot);
   return `<div class="card" data-idx="${idx}" onclick="openModal(${idx})" role="button" tabindex="0" aria-label="查看${spot.name}详情" onkeydown="if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openModal(${idx})}">
     <div class="card-img" style="background:${getImgBg(spot)}">${imgHtml}</div>
     <div class="card-badge">${spot.year}年入选</div>
