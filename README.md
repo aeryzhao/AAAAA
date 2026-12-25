@@ -64,7 +64,7 @@
 - **数据驱动**：景区、坐标、百科链接、图片映射分别存放在 JSON 中，页面用 `fetch` 异步加载，改数据不用改代码。
 - **手写 SVG 地图**：省界来自 GeoJSON 并在浏览器里投影成 SVG path，自己实现缩放、拖拽、全屏、响应式字号与点位半径；带简化轮廓兜底，GeoJSON 未到时也不会白屏。
 - **数据管线**：`tools/` 下用 Playwright + Python 批量抓取百科正文、下载并审核图片、去水印 / 修边框、压缩入库，`images-mapping.json` 记录每张图的归属。
-- **图片多尺寸**：`images/thumbs/` 存着 1113 张原图各自生成的 480 / 960 宽 WebP（共 2226 个）；列表卡片用 `<picture>` + `srcset` 按屏幕密度选档，详情弹窗仍用 1600px 原图。脚本 `tools/make-thumbs.py` 支持 `--force` 全量重建与 `--check` 完整性检查。
+- **图片多尺寸**：`images/thumbs/` 存着 1113 张原图各自生成的 480 / 960 宽 WebP（共 2226 个）；列表卡片用 `<picture>` + `srcset` 按屏幕密度选档，详情弹窗仍用 1600px 原图。脚本 `tools/make-thumbs.py` 支持 `--force` 全量重建与 `--check` 完整性检查（含 git 索引路径大小写校验，避免部署到 Linux 后 404）。
 - **小程序复用**：`miniprogram/` 是同一份数据的微信小程序版本，含列表、地图、详情三页。
 
 ## 项目结构

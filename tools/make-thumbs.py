@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -70,6 +71,14 @@ def build_one(args):
     return 1, dest.stat().st_size, 'done'
 
 
+def git_index_paths():
+    try:
+        out = subprocess.check_output(['git', 'ls-files', '-z', '--', 'images'], cwd=ROOT)
+    except Exception:
+        return None
+    return {p for p in out.decode('utf-8').split('\0') if p}
+
+
 def check(sources):
     missing = []
     for rel in sources:
@@ -82,6 +91,14 @@ def check(sources):
         for m in missing[:10]:
             print('  ' + m)
         return 1
+    tracked = git_index_paths()
+    if tracked is not None:
+        wrong_case = [rel for rel in sources if rel not in tracked]
+        if wrong_case:
+            print(f'大小写不一致：{len(wrong_case)} 个 mapping 路径与 git 索引中的实际文件名不同（Linux / GitHub Pages 会 404）：')
+            for w in wrong_case[:10]:
+                print('  ' + w)
+            return 1
     print(f'OK：{len(sources)} 张原图 × {len(SIZES)} 个尺寸 = {len(sources) * len(SIZES)} 个缩略图齐全')
     return 0
 

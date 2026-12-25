@@ -1,5 +1,14 @@
 # 更新日志
 
+## 2026-12-25｜修复 GitHub Pages 图片 404：18 张图的文件名大小写
+
+### 修复
+
+- GitHub Pages 部署在区分大小写的 Linux 上：`images-mapping.json` 的 18 个路径是小写 `.jpg`，但仓库里实际是 `.JPG`，导致首屏背景图（丽江古城景区_2）和 18 张原图 404。macOS 不区分大小写所以本地看不出来。
+- 已把这 18 个文件按 git 索引重命名为小写（内容与缩略图不变，R100），`images-mapping.json` 的路径在 Linux 上也能命中。
+- `tools/make-thumbs.py --check` 新增 git 索引路径大小写校验，避免以后再次只在 macOS 上正常。
+- 说明：列表卡片使用 `images/thumbs/*.webp`，原本就可正常加载；此次修复恢复首屏背景、详情原图与回退源。
+
 ## 2026-12-25｜列表封面多尺寸 WebP
 
 ### 优化
