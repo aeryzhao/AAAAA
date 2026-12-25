@@ -60,3 +60,130 @@ page {
 .empty-text {
   font-size: 28rpx;
 }
+
+/* 我的足迹：去过 / 想去 */
+.visit-panel {
+  margin: 0 24rpx 18rpx;
+  padding: 22rpx 24rpx;
+  background: var(--surface);
+  border: 1rpx solid var(--border);
+  border-radius: 16rpx;
+  box-shadow: var(--shadow);
+}
+
+.visit-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8rpx 14rpx;
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+
+.visit-title {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--text);
+  margin-right: 4rpx;
+}
+
+.visit-num {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.visit-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 16rpx;
+}
+
+.visit-tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 4rpx;
+  padding: 4rpx;
+  border: 1rpx solid var(--border);
+  border-radius: 10rpx;
+  background: var(--surface-soft);
+}
+
+.visit-tab {
+  flex: 1;
+  text-align: center;
+  padding: 8rpx 0;
+  border-radius: 8rpx;
+  font-size: 23rpx;
+  font-weight: 600;
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+.visit-tab.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.sort-picker {
+  flex: none;
+}
+
+.sort-btn {
+  padding: 10rpx 12rpx;
+  border: 1rpx solid var(--border);
+  border-radius: 8rpx;
+  background: var(--surface-soft);
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+.card-visit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  padding: 16rpx 24rpx 20rpx;
+  border-top: 1rpx dashed var(--border);
+}
+
+.visit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56rpx;
+  padding: 0 22rpx;
+  border: 1rpx solid var(--border);
+  border-radius: 999rpx;
+  background: var(--surface);
+  color: var(--text-light);
+  font-size: 24rpx;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.visit-btn.is-on.visited {
+  background: #e5f5ef;
+  border-color: #8ac6b6;
+  color: #0b4a45;
+}
+
+.visit-btn.is-on.wish {
+  background: #fff4da;
+  border-color: #e0bf7e;
+  color: #7c4a03;
+}
+
+.visit-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.visit-actions .visit-btn {
+  flex: 1;
+  min-height: 72rpx;
+  font-size: 28rpx;
+}

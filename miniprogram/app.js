@@ -1,3 +1,5 @@
+const visit = require('./utils/visit')
+
 App({
   onLaunch() {
     console.log('[App] onLaunch 开始')
@@ -18,6 +20,7 @@ App({
       this.globalData.provinces = provinces
       this.globalData.categories = categories
       this.globalData.years = years
+      this.globalData.visit = visit.load()
 
       console.log('[App] 筛选选项生成完成, 省份:', provinces.length, '类别:', categories.length, '年份:', years.length)
     } catch (e) {
@@ -32,6 +35,7 @@ App({
     cityCenters: {},
     provinces: [],
     categories: [],
-    years: []
+    years: [],
+    visit: { visited: [], wish: [] }
   }
 })

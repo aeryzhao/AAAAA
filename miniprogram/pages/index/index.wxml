@@ -43,6 +43,27 @@
     </view>
   </view>
 
+  <!-- 我的足迹：仅保存在本机 -->
+  <view class="visit-panel">
+    <view class="visit-summary">
+      <text class="visit-title">我的足迹</text>
+      <text class="visit-stat">已打卡 <text class="visit-num">{{visitedCount}}</text> / {{totalSpots}}</text>
+      <text class="visit-stat">· 覆盖 {{visitedProvinceCount}} 省</text>
+      <text class="visit-stat">· 心愿单 {{wishCount}}</text>
+    </view>
+    <view class="visit-filter-row">
+      <view class="visit-tabs">
+        <view class="visit-tab {{visitFilter === '' ? 'active' : ''}}" data-value="" bindtap="onVisitFilterTap">全部</view>
+        <view class="visit-tab {{visitFilter === 'visited' ? 'active' : ''}}" data-value="visited" bindtap="onVisitFilterTap">去过</view>
+        <view class="visit-tab {{visitFilter === 'wish' ? 'active' : ''}}" data-value="wish" bindtap="onVisitFilterTap">想去</view>
+        <view class="visit-tab {{visitFilter === 'unvisited' ? 'active' : ''}}" data-value="unvisited" bindtap="onVisitFilterTap">未去过</view>
+      </view>
+      <picker class="sort-picker" mode="selector" range="{{sortOptions}}" value="{{sortIndex}}" bindchange="onSortChange">
+        <view class="sort-btn">{{sortOptions[sortIndex]}} ▾</view>
+      </picker>
+    </view>
+  </view>
+
   <!-- 统计信息 -->
   <view class="stats">
     <text class="stats-text">共 <text class="stats-num">{{filteredCount}}</text> 个景区</text>
@@ -80,6 +101,10 @@
             <text>📖 参考链接</text>
           </view>
         </view>
+      </view>
+      <view class="card-visit">
+        <view class="visit-btn {{item.visited ? 'is-on visited' : ''}}" catchtap="toggleVisited" data-index="{{item.originalIndex}}">✓ 我去过</view>
+        <view class="visit-btn {{item.wish ? 'is-on wish' : ''}}" catchtap="toggleWish" data-index="{{item.originalIndex}}">☆ 想去</view>
       </view>
     </view>
   </view>

@@ -7,6 +7,12 @@ const MARKER_SIZE = 16
 const LABEL_ANCHOR_X = 12
 const LABEL_ANCHOR_Y = -20
 
+function decodeValue(value) {
+  if (typeof value !== 'string') return ''
+  if (!/%[0-9a-fA-F]{2}/.test(value)) return value
+  try { return decodeURIComponent(value) } catch (e) { return value }
+}
+
 Page({
   data: {
     // 筛选
@@ -22,23 +28,38 @@ Page({
     markerCount: 0
   },
 
-  onLoad() {
+  onLoad(options) {
     wx.showShareMenu({ menus: ['shareAppMessage', 'shareTimeline'] })
     console.log('[Map] onLoad 开始')
+    this._initialQuery = options || {}
     this.initData()
   },
 
+  buildShareQuery() {
+    const d = this.data
+    if (!d.provinceOptions || d.provinceOptions.length === 0) return ''
+    const parts = []
+    if (d.provinceIndex > 0 && d.provinceOptions[d.provinceIndex]) {
+      parts.push('province=' + encodeURIComponent(d.provinceOptions[d.provinceIndex]))
+    }
+    if (d.categoryIndex > 0 && d.categoryOptions[d.categoryIndex]) {
+      parts.push('category=' + encodeURIComponent(d.categoryOptions[d.categoryIndex]))
+    }
+    return parts.join('&')
+  },
+
   onShareAppMessage() {
+    const query = this.buildShareQuery()
     return {
       title: '5A景区大全｜全国景区地图',
-      path: '/pages/map/map'
+      path: '/pages/map/map' + (query ? '?' + query : '')
     }
   },
 
   onShareTimeline() {
     return {
       title: '5A景区大全｜全国景区地图',
-      query: ''
+      query: this.buildShareQuery()
     }
   },
 
@@ -58,10 +79,20 @@ Page({
     }
 
     console.log('[Map] initData: spots =', spots.length)
-    this.setData({
-      provinceOptions: ['全部省份', ...provinces],
-      categoryOptions: ['全部类别', ...categories]
-    })
+    const provinceOptions = ['全部省份', ...provinces]
+    const categoryOptions = ['全部类别', ...categories]
+    const next = { provinceOptions, categoryOptions }
+    const q = this._initialQuery || {}
+    if (q.province) {
+      const i = provinceOptions.indexOf(decodeValue(q.province))
+      if (i > 0) next.provinceIndex = i
+    }
+    if (q.category) {
+      const i = categoryOptions.indexOf(decodeValue(q.category))
+      if (i > 0) next.categoryIndex = i
+    }
+    this._initialQuery = null
+    this.setData(next)
     this.cityAverages = buildCityAverages(spots)
     this._currentScale = this.data.scale
     this._labelsVisible = false
@@ -71,12 +102,12 @@ Page({
 
   // 筛选
   onProvinceChange(e) {
-    this.setData({ provinceIndex: e.detail.value })
+    this.setData({ provinceIndex: Number(e.detail.value) || 0 })
     this.updateMarkers()
   },
 
   onCategoryChange(e) {
-    this.setData({ categoryIndex: e.detail.value })
+    this.setData({ categoryIndex: Number(e.detail.value) || 0 })
     this.updateMarkers()
   },
 

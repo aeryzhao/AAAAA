@@ -7,6 +7,7 @@
 <title>中国5A级景区大全</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
 :root{
   --primary:#0f766e;
   --primary-dark:#134e4a;
@@ -47,6 +48,16 @@ button,a,select{cursor:pointer}
 .search-box input{padding-left:40px}
 .search-box::before{content:"";position:absolute;left:14px;bottom:14px;width:13px;height:13px;border:2px solid var(--primary);border-radius:50%;pointer-events:none}
 .search-box::after{content:"";position:absolute;left:27px;bottom:12px;width:7px;height:2px;background:var(--primary);transform:rotate(45deg);border-radius:2px;pointer-events:none}
+.footprint-bar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding-top:13px;border-top:1px solid rgba(222,216,202,.82)}
+.footprint-stats{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;min-width:0;font-size:.83em;color:var(--text-light);font-variant-numeric:tabular-nums}
+.footprint-title{font-weight:800;color:var(--text);letter-spacing:.02em}
+.footprint-stats strong{color:var(--primary-dark);font-weight:800}
+.footprint-dot{color:#c4b8a5;font-weight:800}
+.footprint-hint{font-size:.92em;color:var(--muted)}
+.visit-filter{display:flex;flex-wrap:wrap;gap:3px;padding:3px;border:1px solid var(--border);border-radius:8px;background:var(--surface-soft)}
+.visit-filter button{min-height:28px;padding:0 11px;border:0;border-radius:5px;background:transparent;color:var(--text-light);font-size:.78em;font-weight:800;white-space:nowrap;transition:background .15s,color .15s}
+.visit-filter button:hover{background:rgba(15,118,110,.09);color:var(--primary-dark)}
+.visit-filter button[aria-pressed="true"]{background:var(--primary);color:#fff}
 .view-switch{display:flex;gap:8px;margin:18px 0 0}
 .view-btn{height:40px;padding:0 15px;border:1px solid var(--border);border-radius:7px;background:rgba(255,253,248,.88);color:var(--text-light);font-weight:800;box-shadow:var(--shadow-soft);transition:background .18s,color .18s,border-color .18s,transform .18s}
 .view-btn:hover{transform:translateY(-1px);border-color:#b8ab96;color:var(--primary-dark)}
@@ -91,12 +102,15 @@ body.map-lock{overflow:hidden}
 .china-map{width:100%;height:100%;display:block;touch-action:none;user-select:none;cursor:grab}
 .china-map.dragging{cursor:grabbing}
 .map-grid{stroke:#c8d8d2;stroke-width:1;opacity:.42}
+.map-grid{pointer-events:none}
 .map-outline{fill:#e9deca;stroke:#b9a984;stroke-width:2.2;filter:drop-shadow(0 12px 18px rgba(60,54,42,.12))}
 .map-province{fill:#e9deca;stroke:#b9a984;stroke-width:1.05;vector-effect:non-scaling-stroke;transition:fill .18s,stroke .18s,opacity .18s}
+.map-province[role="button"]{cursor:pointer}
 .map-province:hover{fill:#e2d4bb;stroke:#8f7c56}
 .map-province.active{fill:#dff3ee;stroke:#0f766e;stroke-width:1.8}
+.map-province:focus-visible{outline:none;stroke:#0f766e;stroke-width:2.4}
 .map-island{fill:#eadfcc;stroke:#b9a984;stroke-width:1.4}
-.map-label{font-size:14px;font-weight:800;fill:#8a7560;paint-order:stroke;stroke:#fffdf8;stroke-width:4px;stroke-linejoin:round}
+.map-label{font-size:14px;font-weight:800;fill:#8a7560;paint-order:stroke;stroke:#fffdf8;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
 .map-spot-label{font-size:10.5px;font-weight:800;fill:#23302d;paint-order:stroke;stroke:#fffdf8;stroke-width:3px;stroke-linejoin:round;pointer-events:auto;cursor:pointer;transition:fill .14s}
 .map-spot-label:hover,.map-spot-label:focus{fill:#0f766e;outline:none}
 .map-point{fill:#d97706;stroke:#fffdf8;stroke-width:1.8;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .14s,opacity .14s}
@@ -118,6 +132,17 @@ body.map-lock{overflow:hidden}
 .map-tooltip strong{display:block;color:var(--primary-dark);font-size:1.02em;margin-bottom:2px}
 .map-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:18px 22px;border:1px dashed var(--border);border-radius:8px;background:rgba(255,253,248,.85);color:var(--text-light);font-weight:800;display:none}
 .map-empty.active{display:block}
+.list-head{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:16px}
+.list-head-left{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-width:0}
+.result-count{font-size:.88em;color:var(--text-light);font-variant-numeric:tabular-nums}
+.result-count strong{color:var(--primary-dark);font-weight:800}
+.ghost-btn{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 10px;border:1px solid var(--border);border-radius:6px;background:rgba(255,253,248,.86);color:var(--text-light);font-size:.78em;font-weight:800;transition:border-color .15s,color .15s,background .15s}
+.ghost-btn:hover{border-color:#b8ab96;color:var(--primary-dark);background:#fff}
+.ghost-btn.is-done{color:var(--primary-dark);border-color:#8ac6b6;background:#e5f5ef}
+.sort-box{display:flex;align-items:center;gap:7px;margin-left:auto}
+.sort-box label{font-size:.78em;color:var(--muted);font-weight:800;white-space:nowrap}
+.sort-box select{height:32px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text);font-size:.82em;font-weight:700;outline:none}
+.sort-box select:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--ring)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-top:22px}
 .card{background:var(--surface);border:1px solid rgba(222,216,202,.86);border-radius:8px;overflow:hidden;box-shadow:var(--shadow-soft);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;cursor:pointer;position:relative;display:flex;flex-direction:column;height:100%}
 .card:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(32,39,37,.14);border-color:#b9aa8f}
@@ -183,9 +208,17 @@ body.map-lock{overflow:hidden}
 .card-map-btn:hover{background:#d1eee4;border-color:#8ac6b6;color:#0b4a45}
 .card-baike-btn{color:#7c4a03;background:#fff4da;border:1px solid #ead09c}
 .card-baike-btn:hover{background:#fdecc2;border-color:#d8b46c;color:#623a02}
+.card-visit{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;padding-top:9px;margin-top:1px;border-top:1px dashed rgba(222,216,202,.8)}
+.visit-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:29px;padding:0 11px;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text-light);font-size:.78em;font-weight:800;line-height:1;white-space:nowrap;transition:background .16s,border-color .16s,color .16s,transform .16s}
+.visit-btn:hover{border-color:#b8ab96;color:var(--text);transform:translateY(-1px)}
+.visit-btn[data-kind="visited"][aria-pressed="true"]{background:#e5f5ef;border-color:#8ac6b6;color:#0b4a45}
+.visit-btn[data-kind="wish"][aria-pressed="true"]{background:#fff4da;border-color:#e0bf7e;color:#7c4a03}
+.modal-visit{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.modal-visit .visit-btn{min-height:36px;padding:0 16px;font-size:.86em}
 @media(min-width:1025px){
   .browse{display:grid;grid-template-columns:minmax(0,1fr) 40%;column-gap:22px;margin-top:18px}
   .view-switch{display:none}
+  .browse .list-head{grid-area:1/1;margin-top:2px}
   .grid{grid-area:2/1;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
   .no-result{grid-area:3/1}
   .list-more{grid-area:4/1}
@@ -213,6 +246,7 @@ body.map-lock{overflow:hidden}
   .rank-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;width:100%;padding:3px 2px;border:0;background:none;text-align:left;cursor:pointer;border-radius:4px;font:inherit;transition:background .15s}
   .rank-row:hover,.rank-row:focus-visible{background:rgba(15,118,110,.08);outline:none}
   .rank-name{font-size:.79em;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rank-visited{display:inline-block;margin-left:3px;padding:1px 5px;border-radius:4px;background:rgba(15,118,110,.1);color:var(--primary-dark);font-size:.82em;font-weight:800;vertical-align:1px}
   .rank-num{font-size:.77em;font-weight:800;color:var(--primary-dark);font-variant-numeric:tabular-nums}
   .rank-bar{grid-column:1/-1;height:4px;border-radius:2px;background:rgba(222,216,202,.6);overflow:hidden}
   .rank-bar i{display:block;height:100%;border-radius:2px;background:var(--primary);opacity:.8}
@@ -293,6 +327,23 @@ body.map-lock{overflow:hidden}
       <label>搜索</label>
       <input type="text" id="searchInput" placeholder="搜索景区名称、地点...">
     </div>
+    <div class="footprint-bar" id="footprintBar" aria-label="我的足迹">
+      <div class="footprint-stats">
+        <span class="footprint-title">我的足迹</span>
+        <span>已打卡 <strong id="visitedCount">0</strong> / <span id="visitedTotal">0</span></span>
+        <span class="footprint-dot" aria-hidden="true">·</span>
+        <span>覆盖 <strong id="visitedProvinceCount">0</strong> 省</span>
+        <span class="footprint-dot" aria-hidden="true">·</span>
+        <span>心愿单 <strong id="wishCount">0</strong> 个</span>
+        <span class="footprint-hint" id="footprintHint">点卡片上的「我去过」开始记录</span>
+      </div>
+      <div class="visit-filter" role="group" aria-label="按打卡状态筛选">
+        <button type="button" data-visit-filter="" aria-pressed="true">全部</button>
+        <button type="button" data-visit-filter="visited" aria-pressed="false">去过</button>
+        <button type="button" data-visit-filter="wish" aria-pressed="false">想去</button>
+        <button type="button" data-visit-filter="unvisited" aria-pressed="false">未去过</button>
+      </div>
+    </div>
   </div>
   <div class="browse">
   <div class="view-switch" role="tablist" aria-label="浏览方式">
@@ -334,6 +385,23 @@ body.map-lock{overflow:hidden}
     </div>
     <div class="map-rank" id="mapRank" aria-label="省份分布排行"></div>
   </section>
+  <div class="list-head" id="listHead">
+    <div class="list-head-left">
+      <span class="result-count" id="resultCount" role="status" aria-live="polite"></span>
+      <button type="button" class="ghost-btn" id="clearFiltersBtn" hidden>清除筛选</button>
+      <button type="button" class="ghost-btn" id="copyLinkBtn" title="复制包含当前筛选条件的链接">复制当前链接</button>
+    </div>
+    <div class="sort-box">
+      <label for="sortSelect">排序</label>
+      <select id="sortSelect">
+        <option value="default">默认排序</option>
+        <option value="year-desc">最新入选</option>
+        <option value="year-asc">入选最早</option>
+        <option value="province">按省份</option>
+        <option value="name">按名称</option>
+      </select>
+    </div>
+  </div>
   <div class="grid" id="grid"></div>
   <div class="no-result" id="noResult" style="display:none"><div class="icon"></div><p>没有找到匹配的景区</p></div>
   <div class="list-more" id="listMore" role="status" aria-live="polite"></div>
@@ -346,6 +414,7 @@ body.map-lock{overflow:hidden}
     <div class="modal-body">
       <h2 id="modalTitle"></h2>
       <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-visit" id="modalVisit"></div>
       <div class="modal-desc" id="modalDesc"></div>
       <div class="modal-info" id="modalInfo"></div>
       <div class="modal-links" id="modalLinks"></div>
@@ -372,6 +441,7 @@ fetch('data/china-provinces.json').then(r=>r.json()).then(d=>{_provinceGeo=d;if(
 
 function initializeSpotData(data){
   spots=Array.isArray(data)?data:[];
+  loadVisitState();
   categories=[...new Set(spots.map(s=>s.category))].sort();
   provinces=[...new Set(spots.map(s=>s.province))].sort();
   years=[...new Set(spots.map(s=>s.year))].sort((a,b)=>b-a);
@@ -381,7 +451,16 @@ function initializeSpotData(data){
   document.getElementById('categoryCount').textContent=categories.length;
   document.getElementById('yearSpan').textContent=years.length?years[years.length-1]+'-'+years[0]:'-';
   applyImgMapping();
+  restoreStateFromURL();
+}
+
+function restoreStateFromURL(){
+  const params=new URLSearchParams(location.search);
+  applyParamsToControls(params);
   render();
+  syncModalFromParam(params.get('spot')||'');
+  syncUrl('replace');
+  if(currentView==='map'||isSplitLayout())requestAnimationFrame(()=>{if(!fitToRingsIfNeeded())fitMapToFiltered()});
 }
 
 function populateFilterOptions(){
@@ -430,6 +509,13 @@ const chinaMap=document.getElementById('chinaMap');
 const mapTooltip=document.getElementById('mapTooltip');
 const mapSummary=document.getElementById('mapSummary');
 const mapEmpty=document.getElementById('mapEmpty');
+const listHead=document.getElementById('listHead');
+const resultCount=document.getElementById('resultCount');
+const sortSelect=document.getElementById('sortSelect');
+const clearFiltersBtn=document.getElementById('clearFiltersBtn');
+const copyLinkBtn=document.getElementById('copyLinkBtn');
+const footprintHint=document.getElementById('footprintHint');
+const visitFilterBtns=[...document.querySelectorAll('[data-visit-filter]')];
 
 
 const PAGE_SIZE=20;
@@ -437,6 +523,10 @@ let loadedCount=PAGE_SIZE;
 let currentView='list';
 let _hoverCard=null;
 let _lastSplit=false;
+let sortMode='default';
+let visitFilter='';
+let _modalIdx=null;
+let _modalPushed=false;
 
 const MAP_BASE_VIEW={x:0,y:0,w:1000,h:640};
 const MAP_MIN_VIEW={w:45,h:32};
@@ -445,6 +535,8 @@ const MAP_LIMIT={minX:-MAP_EXTENT,minY:-MAP_EXTENT,maxX:1000+MAP_EXTENT,maxY:640
 let mapView={...MAP_BASE_VIEW};
 let mapDragging=false;
 let mapDragStart=null;
+let mapPointerDown=null;
+let mapDidDrag=false;
 let mapFullscreen=false;
 let mapViewBeforeFull=null;
 const MAP_NS='http://www.w3.org/2000/svg';
@@ -490,6 +582,84 @@ const ringState={province:'',radius:new Set([500,1000])};
 let mapFullBtn=null;
 let centerSelect=null;
 let ringToggles=null;
+const SORT_VALUES=['default','year-desc','year-asc','province','name'];
+const VISIT_FILTER_VALUES=['visited','wish','unvisited'];
+const VISITED_KEY='a5a-visited-v1';
+const WISH_KEY='a5a-wish-v1';
+const visitState={visited:new Set(),wish:new Set()};
+
+// --- 我去过 / 想去：只存本机，不上传 ---
+function readNameSet(key){
+  try{
+    const raw=localStorage.getItem(key);
+    if(!raw)return new Set();
+    const arr=JSON.parse(raw);
+    return new Set(Array.isArray(arr)?arr.filter(x=>typeof x==='string'):[]);
+  }catch(err){return new Set()}
+}
+function loadVisitState(){
+  visitState.visited=readNameSet(VISITED_KEY);
+  visitState.wish=readNameSet(WISH_KEY);
+}
+function saveVisitState(){
+  try{
+    localStorage.setItem(VISITED_KEY,JSON.stringify([...visitState.visited]));
+    localStorage.setItem(WISH_KEY,JSON.stringify([...visitState.wish]));
+  }catch(err){console.warn('本地存储不可用，打卡记录无法保存',err)}
+}
+function visitIsOn(kind,name){
+  return (kind==='visited'?visitState.visited:visitState.wish).has(name);
+}
+function visitBtnLabel(kind,on,name){
+  return (on?'取消':'标记')+'「'+(kind==='visited'?'我去过':'想去')+'」：'+name;
+}
+function visitButtonHTML(idx,kind){
+  const s=spots[idx];
+  if(!s)return '';
+  const on=visitIsOn(kind,s.name);
+  return `<button type="button" class="visit-btn" data-kind="${kind}" data-visit-idx="${idx}" aria-pressed="${on}" aria-label="${visitBtnLabel(kind,on,s.name)}" onclick="event.stopPropagation();toggleVisit(${idx},'${kind}')">${kind==='visited'?'✓ 我去过':'☆ 想去'}</button>`;
+}
+function updateFootprintUI(){
+  let visited=0,wish=0;
+  const visitedProvinces=new Set();
+  spots.forEach(s=>{
+    if(visitState.visited.has(s.name)){visited++;visitedProvinces.add(s.province)}
+    if(visitState.wish.has(s.name))wish++;
+  });
+  document.getElementById('visitedCount').textContent=visited;
+  document.getElementById('visitedTotal').textContent=spots.length;
+  document.getElementById('visitedProvinceCount').textContent=visitedProvinces.size;
+  document.getElementById('wishCount').textContent=wish;
+  footprintHint.hidden=visited>0||wish>0;
+  visitFilterBtns.forEach(btn=>btn.setAttribute('aria-pressed',String((btn.dataset.visitFilter||'')===visitFilter)));
+}
+function refreshGridVisitButtons(idx){
+  const s=spots[idx];
+  if(!s)return;
+  grid.querySelectorAll('.visit-btn[data-visit-idx="'+idx+'"]').forEach(btn=>{
+    const kind=btn.dataset.kind,on=visitIsOn(kind,s.name);
+    btn.setAttribute('aria-pressed',String(on));
+    btn.setAttribute('aria-label',visitBtnLabel(kind,on,s.name));
+  });
+}
+function renderModalVisit(idx){
+  const el=document.getElementById('modalVisit');
+  if(!el)return;
+  el.innerHTML=visitButtonHTML(idx,'visited')+visitButtonHTML(idx,'wish');
+}
+function toggleVisit(idx,kind){
+  const s=spots[idx];
+  if(!s||(kind!=='visited'&&kind!=='wish'))return;
+  const target=kind==='visited'?visitState.visited:visitState.wish;
+  const other=kind==='visited'?visitState.wish:visitState.visited;
+  if(target.has(s.name))target.delete(s.name);
+  else {target.add(s.name);other.delete(s.name)}
+  saveVisitState();
+  updateFootprintUI();
+  if(_modalIdx===idx)renderModalVisit(idx);
+  if(visitFilter)onFiltersChanged();
+  else {refreshGridVisitButtons(idx);renderRank()}
+}
 
 function projectCoord(lng,lat){
   const x=(lng-73.2)/(135.2-73.2)*1000;
@@ -515,16 +685,20 @@ function getMapPoint(spot){
   };
 }
 
-function setView(view){
-  currentView=view;
-  const isMap=view==='map';
+function updateViewUI(){
+  const isMap=currentView==='map';
   listViewBtn.classList.toggle('active',!isMap);
   mapViewBtn.classList.toggle('active',isMap);
   listViewBtn.setAttribute('aria-selected',String(!isMap));
   mapViewBtn.setAttribute('aria-selected',String(isMap));
   mapPanel.classList.toggle('active',isMap);
+}
+function setView(view){
+  currentView=view;
+  updateViewUI();
   render();
-  if(isMap)requestAnimationFrame(()=>{if(!focusRingView())fitMapToFiltered()});
+  if(view==='map')requestAnimationFrame(()=>{if(!focusRingView())fitMapToFiltered()});
+  syncUrl('replace');
 }
 function setMapViewBox(next){
   const maxW=MAP_LIMIT.maxX-MAP_LIMIT.minX;
@@ -744,6 +918,12 @@ function renderProvinceBoundaries(){
       'data-province':name,
       'fill-rule':'evenodd'
     });
+    if(provinces.includes(name)){
+      path.setAttribute('tabindex','0');
+      path.setAttribute('role','button');
+      path.setAttribute('aria-label',selected&&selected===name?'取消筛选'+name:'只看'+name+'的景区');
+      path.setAttribute('aria-pressed',String(selected===name));
+    }
     group.appendChild(path);
   });
   chinaMap.appendChild(group);
@@ -967,13 +1147,28 @@ function mapClientToSvg(event){
 function getFiltered(opts){
   const skipProvince=!!(opts&&opts.skipProvince);
   const pv=skipProvince?'':filterProvince.value,ct=filterCategory.value,yr=filterYear.value,sw=searchInput.value.trim().toLowerCase();
-  return spots.filter(s=>{
+  const filtered=spots.filter(s=>{
     if(pv&&s.province!==pv)return false;
     if(ct&&s.category!==ct)return false;
     if(yr&&s.year!==parseInt(yr))return false;
     if(sw&&!s.name.toLowerCase().includes(sw)&&!s.city.toLowerCase().includes(sw)&&!s.province.toLowerCase().includes(sw)&&!s.desc.toLowerCase().includes(sw))return false;
+    if(visitFilter==='visited'&&!visitState.visited.has(s.name))return false;
+    if(visitFilter==='wish'&&!visitState.wish.has(s.name))return false;
+    if(visitFilter==='unvisited'&&visitState.visited.has(s.name))return false;
     return true;
   });
+  return sortFiltered(filtered);
+}
+
+function sortFiltered(list){
+  if(sortMode==='default'||list.length<2)return list;
+  const arr=list.slice();
+  const byName=(a,b)=>a.name.localeCompare(b.name,'zh',{numeric:true});
+  if(sortMode==='year-desc')arr.sort((a,b)=>b.year-a.year||byName(a,b));
+  else if(sortMode==='year-asc')arr.sort((a,b)=>a.year-b.year||byName(a,b));
+  else if(sortMode==='province')arr.sort((a,b)=>a.province.localeCompare(b.province,'zh')||b.year-a.year||byName(a,b));
+  else if(sortMode==='name')arr.sort(byName);
+  return arr;
 }
 
 const imgColors=['#e8d5b7','#b7d5e8','#d5e8b7','#e8b7d5','#b7e8d5','#d5b7e8','#c5d8e8','#e8c5b7','#b7c5e8','#e8e5b7'];
@@ -995,7 +1190,7 @@ function renderCard(spot,i){
   const imgHtml=spot.img
     ? `<img src="${spot.img}" alt="${spot.name}" loading="lazy" onerror="this.style.display='none'">`
     : '';
-  return `<div class="card" data-idx="${idx}" onclick="openModal(${idx})" role="button" tabindex="0" aria-label="查看${spot.name}详情" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal(${idx})}">
+  return `<div class="card" data-idx="${idx}" onclick="openModal(${idx})" role="button" tabindex="0" aria-label="查看${spot.name}详情" onkeydown="if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openModal(${idx})}">
     <div class="card-img" style="background:${getImgBg(spot)}">${imgHtml}</div>
     <div class="card-badge">${spot.year}年入选</div>
     <div class="card-body">
@@ -1010,6 +1205,9 @@ function renderCard(spot,i){
       <span class="card-location">${spot.province} · ${spot.city}</span>
       <a class="card-map-btn" href="${getAmapUrl(spot)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="在高德地图打开${spot.name}">地图</a>
       <a class="card-baike-btn" href="https://baike.baidu.com/item/${encodeURIComponent(_baikeUrls[spot.name]||spot.name)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="在百度百科打开${spot.name}">百科</a>
+      <div class="card-visit">
+        ${visitButtonHTML(idx,'visited')}${visitButtonHTML(idx,'wish')}
+      </div>
     </div>
   </div>`;
 }
@@ -1018,10 +1216,20 @@ function isSplitLayout(){
   return window.matchMedia('(min-width:1025px)').matches;
 }
 
+function hasActiveFilters(){
+  return !!(filterProvince.value||filterCategory.value||filterYear.value||searchInput.value.trim()||visitFilter);
+}
+
 function render(){
   const filtered=getFiltered();
   const split=isSplitLayout();
   const showList=split||currentView==='list';
+
+  listHead.hidden=!showList;
+  resultCount.innerHTML=hasActiveFilters()
+    ? `筛出 <strong>${filtered.length}</strong> / ${spots.length} 个景区`
+    : `共 <strong>${spots.length}</strong> 个景区`;
+  clearFiltersBtn.hidden=!hasActiveFilters();
 
   loadedCount=Math.min(PAGE_SIZE,filtered.length);
   grid.innerHTML=filtered.slice(0,loadedCount).map(renderCard).join('');
@@ -1054,6 +1262,8 @@ function renderRank(){
   if(!filtered.length){mapRank.innerHTML='';return}
   const counts={};
   filtered.forEach(s=>{counts[s.province]=(counts[s.province]||0)+1});
+  const visitedCounts={};
+  if(visitFilter!=='visited')filtered.forEach(s=>{if(visitState.visited.has(s.name))visitedCounts[s.province]=(visitedCounts[s.province]||0)+1});
   const all=Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh'));
   const collapsible=all.length>RANK_PREVIEW;
   const expanded=collapsible&&rankExpanded;
@@ -1063,10 +1273,13 @@ function renderRank(){
   mapRank.classList.toggle('is-expanded',expanded);
   const countLabel=expanded?('全部 '+all.length+' 个'):('前 '+Math.min(RANK_PREVIEW,all.length));
   mapRank.innerHTML='<div class="rank-title">省份分布<span>'+countLabel+'</span></div>'
-    +rows.map(([p,n])=>`<button class="rank-row${p===active?' is-active':''}" type="button" data-province="${p}" aria-label="只看${p}的${n}个景区">
-      <span class="rank-name">${p}</span><span class="rank-num">${n}</span>
+    +rows.map(([p,n])=>{
+      const v=visitedCounts[p]||0;
+      return `<button class="rank-row${p===active?' is-active':''}" type="button" data-province="${p}" aria-label="只看${p}的${n}个景区${v?'，已去过'+v+'个':''}">
+      <span class="rank-name">${p}${v?' <span class="rank-visited">已去 '+v+'</span>':''}</span><span class="rank-num">${n}</span>
       <span class="rank-bar"><i style="width:${(n/max*100).toFixed(1)}%"></i></span>
-    </button>`).join('')
+    </button>`;
+    }).join('')
     +(collapsible?`<button class="rank-toggle" type="button" data-rank-toggle aria-expanded="${expanded}">
       <span>${expanded?'收起排名':'展开全部 '+all.length+' 个省份'}</span>
       <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -1074,10 +1287,92 @@ function renderRank(){
 }
 
 function pickProvince(name){
-  filterProvince.value=name;
+  filterProvince.value=filterProvince.value===name?'':name;
   onFiltersChanged();
   const anchor=document.querySelector('.browse');
   if(anchor)window.scrollTo({top:anchor.getBoundingClientRect().top+window.scrollY-16,behavior:'smooth'});
+}
+
+function buildStateParams(includeSpot){
+  const p=new URLSearchParams();
+  if(filterProvince.value)p.set('province',filterProvince.value);
+  if(filterCategory.value)p.set('category',filterCategory.value);
+  if(filterYear.value)p.set('year',filterYear.value);
+  const q=searchInput.value.trim();
+  if(q)p.set('q',q);
+  if(visitFilter)p.set('visit',visitFilter);
+  if(sortMode&&sortMode!=='default')p.set('sort',sortMode);
+  if(ringState.province){p.set('center',ringState.province);p.set('radii',activeRadii().join(','));}
+  if(currentView==='map')p.set('view','map');
+  if(includeSpot&&_modalIdx!==null&&spots[_modalIdx])p.set('spot',spots[_modalIdx].name);
+  return p;
+}
+function stateSearch(includeSpot){
+  const qs=buildStateParams(includeSpot).toString();
+  return qs?'?'+qs:'';
+}
+function syncUrl(mode){
+  const next=location.pathname+stateSearch(true)+location.hash;
+  const now=location.pathname+location.search+location.hash;
+  if(next===now)return;
+  try{history[mode==='push'?'pushState':'replaceState']({a5a:true},'',next)}catch(err){console.warn('更新 URL 失败',err)}
+}
+function paramsSignature(params){
+  const parts=[];
+  for(const [k,v] of params){
+    if(k==='spot')continue;
+    parts.push(k+'='+v);
+  }
+  parts.sort();
+  return parts.join('&');
+}
+function syncRingToggleUI(){
+  if(!ringToggles)return;
+  ringToggles.classList.toggle('on',!!ringState.province);
+  ringToggles.querySelectorAll('.ring-toggle').forEach(b=>{
+    const on=ringState.radius.has(Number(b.dataset.r));
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',String(on));
+  });
+}
+function applyCenterParams(params){
+  const c=params.get('center')||'';
+  const valid=CAPITALS.some(x=>x.province===c);
+  ringState.province=valid?c:'';
+  if(valid){
+    if(params.has('radii')){
+      const next=new Set();
+      (params.get('radii')||'').split(',').forEach(v=>{const n=Number(v);if(RING_RADII.includes(n))next.add(n)});
+      ringState.radius=next;
+    }else{
+      ringState.radius=new Set([500,1000]);
+    }
+  }else{
+    ringState.radius=new Set([500,1000]);
+  }
+  centerSelect.value=ringState.province;
+  syncRingToggleUI();
+}
+function applyParamsToControls(params){
+  const before=paramsSignature(buildStateParams(false));
+  const pv=params.get('province')||'';filterProvince.value=provinces.includes(pv)?pv:'';
+  const ct=params.get('category')||'';filterCategory.value=categories.includes(ct)?ct:'';
+  const yr=params.get('year')||'';filterYear.value=years.map(String).includes(yr)?yr:'';
+  searchInput.value=params.get('q')||'';
+  const vf=params.get('visit')||'';visitFilter=VISIT_FILTER_VALUES.includes(vf)?vf:'';
+  const st=params.get('sort')||'default';sortMode=SORT_VALUES.includes(st)?st:'default';
+  sortSelect.value=sortMode;
+  applyCenterParams(params);
+  currentView=params.get('view')==='map'?'map':'list';
+  updateViewUI();
+  updateFootprintUI();
+  return before!==paramsSignature(buildStateParams(false));
+}
+
+function toggleProvinceFromMap(name){
+  if(!provinces.includes(name))return;
+  hideMapTooltip();
+  pickProvince(name);
 }
 
 function hasMoreItems(){
@@ -1104,7 +1399,7 @@ function fillViewport(){
 
 let _galleryState={imgs:[],cur:0};
 
-function openModal(idx){
+function openModal(idx,opts){
   const s=spots[idx];
   const coord=getCanonicalCoord(s);
   const modalImgEl=document.getElementById('modalImg');
@@ -1132,8 +1427,11 @@ function openModal(idx){
     <div class="modal-info-item"><div class="label">景区级别</div><div class="value">国家AAAAA级</div></div>`;
   document.getElementById('modalLinks').innerHTML=`<a class="link-btn" href="https://baike.baidu.com/item/${encodeURIComponent(_baikeUrls[s.name]||s.name)}" target="_blank" rel="noopener">百度百科</a>
     <a class="link-btn map-btn" href="${getAmapUrl(s)}" target="_blank" rel="noopener">高德地图</a>`;
+  renderModalVisit(idx);
+  _modalIdx=idx;
   document.getElementById('modal').classList.add('active');
   document.body.style.overflow='hidden';
+  if(!(opts&&opts.fromHistory)){_modalPushed=true;syncUrl('push')}
 }
 
 function _renderGallery(name){
@@ -1160,14 +1458,56 @@ function _galleryGo(i){
   _renderGallery(document.getElementById('modalTitle').textContent);
 }
 
-function closeModal(){document.getElementById('modal').classList.remove('active');document.body.style.overflow=''}
+function hideModal(){
+  document.getElementById('modal').classList.remove('active');
+  document.body.style.overflow='';
+}
+function closeModal(opts){
+  if(_modalIdx===null)return;
+  if(!(opts&&opts.fromHistory)&&_modalPushed){
+    _modalIdx=null;
+    _modalPushed=false;
+    hideModal();
+    history.back();
+    return;
+  }
+  _modalIdx=null;
+  hideModal();
+  if(!(opts&&opts.fromHistory))syncUrl('replace');
+}
+function syncModalFromParam(name){
+  const nextIdx=name?spots.findIndex(s=>s.name===name):-1;
+  if(nextIdx>=0){
+    if(_modalIdx!==nextIdx)openModal(nextIdx,{fromHistory:true});
+  }else if(_modalIdx!==null){
+    closeModal({fromHistory:true});
+  }
+}
 document.getElementById('modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(_modalIdx!==null){closeModal();return}
+  if(mapFullscreen)toggleMapFullscreen(false);
+});
+window.addEventListener('popstate',()=>{
+  if(!spots.length)return;
+  _modalPushed=false;
+  const params=new URLSearchParams(location.search);
+  const changed=applyParamsToControls(params);
+  if(changed){
+    render();
+    if(currentView==='map'||isSplitLayout())requestAnimationFrame(()=>{if(!fitToRingsIfNeeded())fitMapToFiltered()});
+  }
+  syncModalFromParam(params.get('spot')||'');
+  syncUrl('replace');
+});
 
 let timer;function debounce(fn,delay){return function(){clearTimeout(timer);timer=setTimeout(fn,delay)}}
 
 function onFiltersChanged(){
   render();
+  updateFootprintUI();
+  syncUrl('replace');
   if(currentView==='map'||isSplitLayout())requestAnimationFrame(()=>{if(!fitToRingsIfNeeded())fitMapToFiltered()});
 }
 
@@ -1175,6 +1515,40 @@ filterProvince.addEventListener('change',onFiltersChanged);
 filterCategory.addEventListener('change',onFiltersChanged);
 filterYear.addEventListener('change',onFiltersChanged);
 searchInput.addEventListener('input',debounce(onFiltersChanged,300));
+visitFilterBtns.forEach(btn=>btn.addEventListener('click',()=>{
+  visitFilter=btn.dataset.visitFilter||'';
+  onFiltersChanged();
+}));
+sortSelect.addEventListener('change',()=>{
+  sortMode=SORT_VALUES.includes(sortSelect.value)?sortSelect.value:'default';
+  onFiltersChanged();
+});
+clearFiltersBtn.addEventListener('click',()=>{
+  filterProvince.value='';filterCategory.value='';filterYear.value='';searchInput.value='';visitFilter='';
+  onFiltersChanged();
+});
+let copyResetTimer=null;
+function copyCurrentLink(){
+  syncUrl('replace');
+  const text=location.href;
+  const done=()=>{
+    copyLinkBtn.textContent='已复制 ✓';copyLinkBtn.classList.add('is-done');
+    clearTimeout(copyResetTimer);
+    copyResetTimer=setTimeout(()=>{copyLinkBtn.textContent='复制当前链接';copyLinkBtn.classList.remove('is-done')},1600);
+  };
+  const fallback=()=>{
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      const ok=document.execCommand('copy');ta.remove();
+      if(ok)done();else window.prompt('请复制链接',text);
+    }catch(err){window.prompt('请复制链接',text)}
+  };
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,fallback);
+  else fallback();
+}
+copyLinkBtn.addEventListener('click',copyCurrentLink);
 
 function toggleMapFullscreen(force){
   const next=typeof force==='boolean'?force:!mapFullscreen;
@@ -1224,16 +1598,10 @@ function buildMapCenterUI(){
   });
   centerSelect.addEventListener('change',()=>{
     ringState.province=centerSelect.value;
-    ringToggles.classList.toggle('on',!!ringState.province);
-    if(ringState.province&&!activeRadii().length){
-      ringState.radius=new Set([500,1000]);
-      ringToggles.querySelectorAll('.ring-toggle').forEach(b=>{
-        const on=ringState.radius.has(Number(b.dataset.r));
-        b.classList.toggle('on',on);
-        b.setAttribute('aria-pressed',String(on));
-      });
-    }
+    if(ringState.province&&!activeRadii().length)ringState.radius=new Set([500,1000]);
+    syncRingToggleUI();
     if(currentView==='map'||isSplitLayout()){renderMap();focusRingView()}
+    syncUrl('replace');
   });
   ringToggles.addEventListener('click',e=>{
     const btn=e.target.closest('.ring-toggle');
@@ -1244,9 +1612,7 @@ function buildMapCenterUI(){
     btn.classList.toggle('on',on);
     btn.setAttribute('aria-pressed',String(on));
     if(currentView==='map'||isSplitLayout()){renderMap();fitToRingsIfNeeded()}
-  });
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&mapFullscreen)toggleMapFullscreen(false);
+    syncUrl('replace');
   });
   window.addEventListener('resize',debounce(()=>{if(mapFullscreen)matchViewBoxToStage()},200));
 }
@@ -1260,28 +1626,51 @@ chinaMap.addEventListener('wheel',e=>{
 },{passive:false});
 chinaMap.addEventListener('pointerdown',e=>{
   if(e.target.classList.contains('map-point')||e.target.classList.contains('map-spot-label'))return;
+  if(e.button!==undefined&&e.button!==0)return;
   mapDragging=true;
+  mapDidDrag=false;
+  mapPointerDown=e.target;
   chinaMap.classList.add('dragging');
   chinaMap.setPointerCapture(e.pointerId);
   mapDragStart={clientX:e.clientX,clientY:e.clientY,view:{...mapView}};
 });
 chinaMap.addEventListener('pointermove',e=>{
   if(!mapDragging||!mapDragStart)return;
+  if(!mapDidDrag){
+    if(Math.abs(e.clientX-mapDragStart.clientX)+Math.abs(e.clientY-mapDragStart.clientY)<=4)return;
+    mapDidDrag=true;
+  }
   const rect=chinaMap.getBoundingClientRect();
   const dx=(e.clientX-mapDragStart.clientX)/rect.width*mapDragStart.view.w;
   const dy=(e.clientY-mapDragStart.clientY)/rect.height*mapDragStart.view.h;
   setMapViewBox({...mapDragStart.view,x:mapDragStart.view.x-dx,y:mapDragStart.view.y-dy});
 });
 chinaMap.addEventListener('pointerup',e=>{
+  const wasDragging=mapDragging,didDrag=mapDidDrag,downTarget=mapPointerDown;
   mapDragging=false;
   mapDragStart=null;
+  mapPointerDown=null;
+  mapDidDrag=false;
   chinaMap.classList.remove('dragging');
   if(chinaMap.hasPointerCapture(e.pointerId))chinaMap.releasePointerCapture(e.pointerId);
+  if(wasDragging&&!didDrag){
+    const path=downTarget&&downTarget.closest?downTarget.closest('.map-province'):null;
+    if(path&&provinces.includes(path.dataset.province))toggleProvinceFromMap(path.dataset.province);
+  }
 });
 chinaMap.addEventListener('pointercancel',()=>{
   mapDragging=false;
   mapDragStart=null;
+  mapPointerDown=null;
+  mapDidDrag=false;
   chinaMap.classList.remove('dragging');
+});
+chinaMap.addEventListener('keydown',e=>{
+  const path=e.target.closest?e.target.closest('.map-province'):null;
+  if(path&&(e.key==='Enter'||e.key===' ')){
+    e.preventDefault();
+    toggleProvinceFromMap(path.dataset.province);
+  }
 });
 
 window.addEventListener('scroll',()=>{document.getElementById('backTop').classList.toggle('show',window.scrollY>400)});
@@ -1340,7 +1729,9 @@ window.addEventListener('resize',()=>{
     if(now===_lastSplit)return;
     _lastSplit=now;
     currentView='list';
+    updateViewUI();
     render();
+    syncUrl('replace');
     if(now)requestAnimationFrame(()=>{if(!fitToRingsIfNeeded())fitMapToFiltered()});
   },220);
 });

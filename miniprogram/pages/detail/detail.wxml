@@ -15,6 +15,18 @@
     </view>
   </view>
 
+  <!-- 我的足迹（仅保存在本机） -->
+  <view class="visit-panel">
+    <view class="visit-summary">
+      <text class="visit-title">我的足迹</text>
+      <text>仅保存在本机</text>
+    </view>
+    <view class="visit-actions">
+      <view class="visit-btn {{visited ? 'is-on visited' : ''}}" bindtap="toggleVisited">✓ 我去过</view>
+      <view class="visit-btn {{wish ? 'is-on wish' : ''}}" bindtap="toggleWish">☆ 想去</view>
+    </view>
+  </view>
+
   <!-- 描述 -->
   <view class="section">
     <view class="section-title">景区简介</view>

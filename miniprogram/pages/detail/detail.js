@@ -1,6 +1,7 @@
 // pages/detail/detail.js
 const { getSpotLatLng, buildCityAverages, openBaike } = require('../../utils/util')
 const { provinceCenters, cityCenters } = require('../../data/spots')
+const visit = require('../../utils/visit')
 
 const app = getApp()
 
@@ -13,7 +14,9 @@ function buildShareTitle(spot) {
 Page({
   data: {
     spot: null,
-    coord: null
+    coord: null,
+    visited: false,
+    wish: false
   },
 
   onLoad(options) {
@@ -27,13 +30,16 @@ Page({
     const cityAverages = buildCityAverages(app.globalData.spots)
     const coord = getSpotLatLng(spot, cityAverages, cityCenters, provinceCenters)
 
+    const visitState = app.globalData.visit
     this.setData({
       spot,
       coord: {
         lat: coord.lat.toFixed(3),
         lng: coord.lng.toFixed(3),
         source: coord.source
-      }
+      },
+      visited: visit.has(visitState, spot.name, 'visited'),
+      wish: visit.has(visitState, spot.name, 'wish')
     })
 
     wx.setNavigationBarTitle({ title: spot.name })
@@ -64,6 +70,24 @@ Page({
       title: buildShareTitle(spot),
       query: `index=${this.spotIndex}`
     }
+  },
+
+  toggleVisited() {
+    this._toggleVisit('visited')
+  },
+
+  toggleWish() {
+    this._toggleVisit('wish')
+  },
+
+  _toggleVisit(kind) {
+    const { spot } = this.data
+    if (!spot) return
+    visit.toggle(app.globalData.visit, spot.name, kind)
+    this.setData({
+      visited: visit.has(app.globalData.visit, spot.name, 'visited'),
+      wish: visit.has(app.globalData.visit, spot.name, 'wish')
+    })
   },
 
   openBaike() {
