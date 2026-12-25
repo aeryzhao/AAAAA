@@ -1,5 +1,9 @@
 # 更新日志
 
+## 2026-12-25｜网页端新增 GitHub 开源仓库入口
+
+- 首屏 eyebrow 行右侧新增 GitHub 章鱼猫纯图标链接（36px 圆形玻璃按钮，悬停提示「GitHub 开源仓库」）；新窗口打开 https://github.com/aeryzhao/AAAAA ；窄屏自动换行，保留 aria-label 与键盘聚焦样式。
+
 ## 2026-12-25｜新增「随便看一个」
 
 ### 新增
