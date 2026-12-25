@@ -138,6 +138,7 @@ Page({
     const showLabel = this._shouldShowLabels(nextScale)
     const labelFontSize = this._getLabelFontSize(nextScale)
     this._filteredSpots = filtered
+    app.globalData.randomPool = filtered
     const markers = filtered.map((spot, i) => {
       const coord = getSpotLatLng(spot, this.cityAverages, cityCenters, provinceCenters)
       return {

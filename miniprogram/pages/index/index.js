@@ -55,7 +55,8 @@ Page({
     filteredCount: 0,
     currentPage: 1,
     totalPages: 1,
-    hasFilter: false
+    hasFilter: false,
+    randomPicking: false
   },
 
   onLoad(options) {
@@ -99,6 +100,14 @@ Page({
     }
   },
 
+  onHide() {
+    if (this._randomBusy) {
+      clearTimeout(this._randomTimer)
+      this._randomBusy = false
+      this.setData({ randomPicking: false })
+    }
+  },
+
   onShow() {
     // 每次显示页面时检查数据（处理异步加载的情况）
     if (this.data.displayList.length === 0 && app.globalData.spots.length > 0) {
@@ -107,6 +116,10 @@ Page({
       // 从详情页返回后，刷新“去过 / 想去”状态和足迹统计
       this.applyFilter()
     }
+  },
+
+  onUnload() {
+    clearTimeout(this._randomTimer)
   },
 
   initData() {
@@ -241,6 +254,8 @@ Page({
     const sortValue = SORT_OPTIONS[sortIndex] ? SORT_OPTIONS[sortIndex].value : 'default'
     filtered = sortSpots(filtered, sortValue)
     console.log('[Index] applyFilter: filtered =', filtered.length)
+    this._filteredSpots = filtered
+    app.globalData.randomPool = filtered
 
     const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE))
     const page = Math.min(currentPage, totalPages)
@@ -267,6 +282,29 @@ Page({
       wishCount: counts.wishCount,
       totalSpots: spots.length
     })
+  },
+
+  openRandom() {
+    if (this._randomBusy) return
+    const list = this._filteredSpots || []
+    if (!list.length) {
+      wx.showToast({ title: '当前筛选没有景区', icon: 'none' })
+      return
+    }
+    const spot = list[Math.floor(Math.random() * list.length)]
+    const index = app.globalData.spots.indexOf(spot)
+    if (index < 0) return
+    this._randomBusy = true
+    this.setData({ randomPicking: true })
+    if (wx.vibrateShort) {
+      try { wx.vibrateShort({ type: 'light' }) } catch (e) {}
+    }
+    clearTimeout(this._randomTimer)
+    this._randomTimer = setTimeout(() => {
+      this._randomBusy = false
+      this.setData({ randomPicking: false })
+      wx.navigateTo({ url: '/pages/detail/detail?index=' + index })
+    }, 260)
   },
 
   // 分页

@@ -16,7 +16,8 @@ Page({
     spot: null,
     coord: null,
     visited: false,
-    wish: false
+    wish: false,
+    nextRandomPicking: false
   },
 
   onLoad(options) {
@@ -43,6 +44,10 @@ Page({
     })
 
     wx.setNavigationBarTitle({ title: spot.name })
+  },
+
+  onUnload() {
+    clearTimeout(this._randomTimer)
   },
 
   onShareAppMessage() {
@@ -88,6 +93,31 @@ Page({
       visited: visit.has(app.globalData.visit, spot.name, 'visited'),
       wish: visit.has(app.globalData.visit, spot.name, 'wish')
     })
+  },
+
+  nextRandom() {
+    if (this._randomBusy) return
+    const all = app.globalData.spots || []
+    const { spot } = this.data
+    if (!spot || all.length < 2) return
+    let pool = app.globalData.randomPool && app.globalData.randomPool.length ? app.globalData.randomPool : all
+    pool = pool.filter(function (s) { return s.name !== spot.name })
+    if (!pool.length) pool = all.filter(function (s) { return s.name !== spot.name })
+    if (!pool.length) return
+    const next = pool[Math.floor(Math.random() * pool.length)]
+    const index = all.indexOf(next)
+    if (index < 0) return
+    this._randomBusy = true
+    this.setData({ nextRandomPicking: true })
+    if (wx.vibrateShort) {
+      try { wx.vibrateShort({ type: 'light' }) } catch (e) {}
+    }
+    clearTimeout(this._randomTimer)
+    this._randomTimer = setTimeout(() => {
+      this._randomBusy = false
+      this.setData({ nextRandomPicking: false })
+      wx.redirectTo({ url: '/pages/detail/detail?index=' + index })
+    }, 260)
   },
 
   openBaike() {

@@ -187,3 +187,73 @@ page {
   min-height: 72rpx;
   font-size: 28rpx;
 }
+
+/* 随便看一个：首屏 / 详情页的随机入口 */
+.random-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin: 18rpx 24rpx;
+  padding: 22rpx 26rpx;
+  background: linear-gradient(135deg, #fffaf0, #ffe7b5);
+  border: 1rpx solid #e6c37e;
+  border-radius: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(122, 74, 3, 0.12);
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.random-hero-hover {
+  transform: scale(0.985);
+  opacity: 0.92;
+  box-shadow: 0 3rpx 10rpx rgba(122, 74, 3, 0.1);
+}
+
+.random-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.random-hero-kicker {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #8a5a17;
+}
+
+.random-hero-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #6b3c02;
+  line-height: 1.25;
+  letter-spacing: 1rpx;
+}
+
+.random-hero-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76rpx;
+  height: 76rpx;
+  flex: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1rpx solid rgba(255, 255, 255, 0.75);
+  font-size: 36rpx;
+  transition: transform 0.4s ease;
+}
+
+.random-hero-emoji.is-spinning {
+  animation: randomSpin 0.5s cubic-bezier(.3, .7, .3, 1);
+}
+
+@keyframes randomSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  45% { transform: rotate(200deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .random-hero, .random-hero-emoji { transition: none; }
+  .random-hero-emoji.is-spinning { animation: none; }
+}

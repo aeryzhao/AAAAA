@@ -15,6 +15,15 @@
     </view>
   </view>
 
+  <!-- 换一个景区 -->
+  <view class="random-hero" hover-class="random-hero-hover" hover-start-time="0" hover-stay-time="80" bindtap="nextRandom" aria-role="button" aria-label="从当前筛选结果里换一个景区">
+    <view class="random-hero-copy">
+      <text class="random-hero-kicker">还想再看一个？</text>
+      <text class="random-hero-title">换一个景区</text>
+    </view>
+    <view class="random-hero-emoji {{nextRandomPicking ? 'is-spinning' : ''}}">🎲</view>
+  </view>
+
   <!-- 我的足迹（仅保存在本机） -->
   <view class="visit-panel">
     <view class="visit-summary">

@@ -15,6 +15,15 @@
     </view>
   </view>
 
+  <!-- 不知道去哪？随便看一个 -->
+  <view class="random-hero" hover-class="random-hero-hover" hover-start-time="0" hover-stay-time="80" bindtap="openRandom" aria-role="button" aria-label="不知道去哪？从当前筛选结果里随便看一个">
+    <view class="random-hero-copy">
+      <text class="random-hero-kicker">不知道去哪？</text>
+      <text class="random-hero-title">随便看一个</text>
+    </view>
+    <view class="random-hero-emoji {{randomPicking ? 'is-spinning' : ''}}">🎲</view>
+  </view>
+
   <!-- 筛选器 -->
   <view class="filters">
     <view class="filter-item">

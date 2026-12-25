@@ -33,6 +33,16 @@ button,a,select{cursor:pointer}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;margin-bottom:18px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.13);backdrop-filter:blur(10px);font-size:.82em;font-weight:700;letter-spacing:.08em}
 .header h1{max-width:720px;font-size:clamp(2.1rem,5vw,4.8rem);line-height:1.05;margin-bottom:18px;letter-spacing:0;font-weight:800}
 .header p{max-width:680px;color:rgba(255,255,255,.86);font-size:1.08em}
+.hero-cta{display:flex;align-items:center;gap:12px 14px;flex-wrap:wrap;margin-top:20px}
+.hero-cta-note{font-size:.88em;font-weight:700;color:rgba(255,255,255,.82);text-shadow:0 1px 8px rgba(0,0,0,.22)}
+.hero-random{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:1px solid rgba(255,255,255,.6);border-radius:999px;background:linear-gradient(135deg,#fffaf0,#ffe7b5);color:#6b3c02;font-size:1em;font-weight:800;letter-spacing:.01em;box-shadow:0 14px 32px rgba(0,0,0,.24);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease,filter .2s ease}
+.hero-random:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(0,0,0,.3);filter:brightness(1.02)}
+.hero-random:active{transform:translateY(0) scale(.97);box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.hero-random:disabled{opacity:.5;cursor:not-allowed;filter:saturate(.7);transform:none;box-shadow:none}
+.hero-random .shuffle-icon{display:block;flex:none;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
+.hero-random:hover .shuffle-icon{transform:rotate(180deg)}
+.hero-random.is-shuffling .shuffle-icon{animation:shuffleWiggle .55s cubic-bezier(.3,.7,.3,1)}
+@keyframes shuffleWiggle{0%{transform:rotate(0deg)}45%{transform:rotate(200deg) scale(1.06)}100%{transform:rotate(360deg)}}
 .stats-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:860px;margin-top:34px}
 .stat-item{padding:16px 18px;border:1px solid rgba(255,255,255,.22);border-radius:8px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px)}
 .stat-num{font-size:1.65em;font-weight:800;line-height:1.1}
@@ -161,9 +171,13 @@ body.map-lock{overflow:hidden}
 .card-desc{font-size:.94em;color:var(--text-light);line-height:1.8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:5.1em}
 .card-footer{margin-top:auto;padding:13px 20px;border-top:1px solid rgba(222,216,202,.72);display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:.84em;color:var(--text-light)}
 .card-location{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(18,25,24,.62);z-index:1000;justify-content:center;align-items:center;padding:24px}
-.modal-overlay.active{display:flex}
-.modal{background:var(--surface);border-radius:8px;max-width:780px;width:100%;max-height:88vh;overflow-y:auto;position:relative;box-shadow:0 30px 90px rgba(0,0,0,.35)}
+.modal-overlay{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;padding:24px;background:rgba(18,25,24,.62);z-index:1000;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s ease,visibility 0s linear .32s;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.modal-overlay.active{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .24s ease,visibility 0s linear 0s}
+.modal{background:var(--surface);border-radius:8px;max-width:780px;width:100%;max-height:88vh;overflow-y:auto;position:relative;box-shadow:0 30px 90px rgba(0,0,0,.35);opacity:0;transform:translateY(18px) scale(.985);transition:transform .34s cubic-bezier(.16,.84,.3,1),opacity .24s ease}
+.modal-overlay.active .modal{opacity:1;transform:none}
+.modal.is-swapping{animation:modalSwapIn .32s cubic-bezier(.16,.84,.3,1)}
+.modal.is-swapping .random-link svg{animation:shuffleWiggle .55s cubic-bezier(.3,.7,.3,1)}
+@keyframes modalSwapIn{0%{opacity:.35;transform:translateY(10px) scale(.985)}100%{opacity:1;transform:none}}
 .modal-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.7);width:38px;height:38px;border-radius:999px;font-size:1.1em;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center;color:#1f2927;transition:background .2s,transform .2s}
 .modal-close:hover{background:#fff;transform:translateY(-1px)}
 .modal-img{width:100%;height:340px;background-size:cover;background-position:center;position:relative;overflow:hidden}
@@ -203,6 +217,9 @@ body.map-lock{overflow:hidden}
 .link-btn:hover{background:var(--primary-dark);box-shadow:0 10px 22px rgba(15,118,110,.22);transform:translateY(-1px)}
 .link-btn.map-btn{background:var(--accent)}
 .link-btn.map-btn:hover{background:#b45309;box-shadow:0 10px 22px rgba(217,119,6,.22)}
+.link-btn.random-link{background:var(--surface-soft);color:var(--primary-dark);border:1px solid var(--border)}
+.link-btn.random-link:hover{background:#e5f5ef;border-color:#a8d5ca;color:var(--primary-dark);box-shadow:none}
+.link-btn.random-link svg{display:block;flex:none}
 .card-map-btn,.card-baike-btn{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 11px;border-radius:999px;font-size:.78em;font-weight:800;text-decoration:none;transition:background .18s,border-color .18s,color .18s;cursor:pointer;white-space:nowrap}
 .card-map-btn{color:#0f5f59;background:#e5f5ef;border:1px solid #b8dcd1}
 .card-map-btn:hover{background:#d1eee4;border-color:#8ac6b6;color:#0b4a45}
@@ -301,6 +318,13 @@ body.map-lock{overflow:hidden}
     <div class="eyebrow">国家 AAAAA 旅游景区索引</div>
     <h1>中国5A级景区大全</h1>
     <p>收录中华人民共和国文化和旅游部评定的国家5A级旅游景区，按省份、类别和入选年份快速筛选浏览。</p>
+    <div class="hero-cta">
+      <span class="hero-cta-note">不知道去哪？</span>
+      <button type="button" class="hero-random" id="randomBtn" disabled title="从当前筛选结果中随机看一个" aria-label="从当前筛选结果中随机看一个景区">
+        <svg class="shuffle-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        <span>随便看一个</span>
+      </button>
+    </div>
     <div class="stats-bar">
       <div class="stat-item"><div class="stat-num" id="totalCount">0</div><div class="stat-label">景区总数</div></div>
       <div class="stat-item"><div class="stat-num" id="provinceCount">0</div><div class="stat-label">覆盖省份</div></div>
@@ -407,7 +431,7 @@ body.map-lock{overflow:hidden}
   <div class="list-more" id="listMore" role="status" aria-live="polite"></div>
   </div>
 </div>
-<div class="modal-overlay" id="modal">
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <button class="modal-close" onclick="closeModal()">✕</button>
     <div class="modal-img" id="modalImg"></div>
@@ -514,8 +538,10 @@ const resultCount=document.getElementById('resultCount');
 const sortSelect=document.getElementById('sortSelect');
 const clearFiltersBtn=document.getElementById('clearFiltersBtn');
 const copyLinkBtn=document.getElementById('copyLinkBtn');
+const randomBtn=document.getElementById('randomBtn');
 const footprintHint=document.getElementById('footprintHint');
 const visitFilterBtns=[...document.querySelectorAll('[data-visit-filter]')];
+const SHUFFLE_ICON='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>';
 
 
 const PAGE_SIZE=20;
@@ -1171,6 +1197,55 @@ function sortFiltered(list){
   return arr;
 }
 
+function randomIndexFor(list,excludeIdx){
+  if(!list.length)return -1;
+  let pool=list;
+  if(excludeIdx!==null&&excludeIdx!==undefined&&pool.length>1){
+    const excluded=spots[excludeIdx];
+    const others=pool.filter(s=>s!==excluded);
+    if(others.length)pool=others;
+  }
+  let r=Math.random();
+  try{
+    if(window.crypto&&crypto.getRandomValues){
+      const buf=new Uint32Array(1);
+      crypto.getRandomValues(buf);
+      r=buf[0]/4294967296;
+    }
+  }catch(err){}
+  return spots.indexOf(pool[Math.floor(r*pool.length)]);
+}
+function openRandomSpot(){
+  const current=_modalIdx;
+  let pool=getFiltered();
+  if(!pool.length)pool=spots;
+  if(!pool.length)return;
+  let idx=randomIndexFor(pool,current);
+  if(idx===current&&spots.length>1){
+    const others=spots.filter((_,i)=>i!==current);
+    idx=randomIndexFor(others,null);
+  }
+  if(idx<0)return;
+  if(current!==null){
+    openModal(idx,{replace:true});
+    const modalEl=document.querySelector('.modal');
+    if(modalEl){
+      modalEl.classList.remove('is-swapping');
+      void modalEl.offsetWidth;
+      modalEl.classList.add('is-swapping');
+      clearTimeout(_modalSwapTimer);
+      _modalSwapTimer=setTimeout(()=>modalEl.classList.remove('is-swapping'),420);
+    }
+  }else{
+    openModal(idx);
+    randomBtn.classList.remove('is-shuffling');
+    void randomBtn.offsetWidth;
+    randomBtn.classList.add('is-shuffling');
+    clearTimeout(_randomShuffleTimer);
+    _randomShuffleTimer=setTimeout(()=>randomBtn.classList.remove('is-shuffling'),600);
+  }
+}
+
 const imgColors=['#e8d5b7','#b7d5e8','#d5e8b7','#e8b7d5','#b7e8d5','#d5b7e8','#c5d8e8','#e8c5b7','#b7c5e8','#e8e5b7'];
 function getImgBg(spot){
   const idx=(spot.name.charCodeAt(0)+spot.name.length)%imgColors.length;
@@ -1230,6 +1305,9 @@ function render(){
     ? `筛出 <strong>${filtered.length}</strong> / ${spots.length} 个景区`
     : `共 <strong>${spots.length}</strong> 个景区`;
   clearFiltersBtn.hidden=!hasActiveFilters();
+  randomBtn.disabled=!filtered.length;
+  randomBtn.title=filtered.length?'从当前 '+filtered.length+' 个结果里随机看一个':'当前筛选没有可看的景区';
+  randomBtn.setAttribute('aria-label',filtered.length?'从当前筛选的 '+filtered.length+' 个景区里随便看一个':'当前筛选没有可看的景区');
 
   loadedCount=Math.min(PAGE_SIZE,filtered.length);
   grid.innerHTML=filtered.slice(0,loadedCount).map(renderCard).join('');
@@ -1398,6 +1476,7 @@ function fillViewport(){
 }
 
 let _galleryState={imgs:[],cur:0};
+let _modalSwapTimer=null,_randomShuffleTimer=null;
 
 function openModal(idx,opts){
   const s=spots[idx];
@@ -1426,12 +1505,16 @@ function openModal(idx,opts){
     <div class="modal-info-item"><div class="label">地理坐标</div><div class="value">${coord?`${coord.lat}°N, ${coord.lng}°E`:'—'}</div></div>
     <div class="modal-info-item"><div class="label">景区级别</div><div class="value">国家AAAAA级</div></div>`;
   document.getElementById('modalLinks').innerHTML=`<a class="link-btn" href="https://baike.baidu.com/item/${encodeURIComponent(_baikeUrls[s.name]||s.name)}" target="_blank" rel="noopener">百度百科</a>
-    <a class="link-btn map-btn" href="${getAmapUrl(s)}" target="_blank" rel="noopener">高德地图</a>`;
+    <a class="link-btn map-btn" href="${getAmapUrl(s)}" target="_blank" rel="noopener">高德地图</a>
+    <button type="button" class="link-btn random-link" onclick="openRandomSpot()" aria-label="随便看另一个景区">${SHUFFLE_ICON}换一个</button>`;
   renderModalVisit(idx);
   _modalIdx=idx;
   document.getElementById('modal').classList.add('active');
   document.body.style.overflow='hidden';
-  if(!(opts&&opts.fromHistory)){_modalPushed=true;syncUrl('push')}
+  if(!(opts&&opts.fromHistory)){
+    if(opts&&opts.replace)syncUrl('replace');
+    else{_modalPushed=true;syncUrl('push')}
+  }
 }
 
 function _renderGallery(name){
@@ -1459,7 +1542,8 @@ function _galleryGo(i){
 }
 
 function hideModal(){
-  document.getElementById('modal').classList.remove('active');
+  document.getElementById('modal').classList.remove('active','is-swapping');
+  clearTimeout(_modalSwapTimer);
   document.body.style.overflow='';
 }
 function closeModal(opts){
@@ -1549,6 +1633,7 @@ function copyCurrentLink(){
   else fallback();
 }
 copyLinkBtn.addEventListener('click',copyCurrentLink);
+randomBtn.addEventListener('click',openRandomSpot);
 
 function toggleMapFullscreen(force){
   const next=typeof force==='boolean'?force:!mapFullscreen;

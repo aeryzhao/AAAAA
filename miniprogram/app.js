@@ -36,6 +36,7 @@ App({
     provinces: [],
     categories: [],
     years: [],
-    visit: { visited: [], wish: [] }
+    visit: { visited: [], wish: [] },
+    randomPool: []
   }
 })
